@@ -1,0 +1,320 @@
+---
+theme: default
+title: OSSコントリビューションの渋滞を防ぐ交通インフラ整備
+# 既定の '%s - Slidev' だとタブ名やSNSのカードのタイトルにツール名が付く
+titleTemplate: '%s'
+# SNSのクローラは相対パスの画像を解決しないため絶対URLで書く。auto はCIにブラウザがなく撮影できないので使わない
+# 説明文は info に書くとSlidevが前後に " を付けて出力するため ogDescription に書く
+seoMeta:
+  ogDescription: OSSコントリビューションの渋滞を防ぐ交通インフラ整備(gotanda.sre#2)
+  ogImage: https://shisatoyano.github.io/slides/2026-12-11-gotanda-sre/og-image.png
+  ogUrl: https://shisatoyano.github.io/slides/2026-12-11-gotanda-sre/
+  twitterCard: summary_large_image
+# 日本語がGoogle Fonts側の欧文フォントにフォールバックして崩れないよう、和文フォントを明示する
+# 2つ目の Zen Kaku Gothic New は見出し用。アドオンの --yano-font-heading が使う
+fonts:
+  sans: IBM Plex Sans JP,Zen Kaku Gothic New
+  serif: Noto Serif JP
+  mono: JetBrains Mono
+  weights: '400,500,700,900'
+# ~/slides/addons の自作部品。Slidevはデッキのフォルダの「親」を起点に解決するため、../ は2つで ~/slides に届く
+addons:
+  - ../../addons/slidev-addon-yano
+# 先読みはビルドで名前が変わる前の画像パスを使い404になるだけなので止める
+preloadImages: false
+transition: slide-left
+mdc: true
+layout: none
+---
+
+<div class="relative px-14 pt-12">
+
+  <div class="mt-14">
+    <h1 class="!text-4xl !font-black !leading-tight text-[var(--yano-accent)]">OSSコントリビューションの渋滞を防ぐ<br>交通インフラ整備</h1>
+    <div class="mt-4 text-lg font-bold text-gray-400">gotanda.sre#2 2026.12.11</div>
+  </div>
+
+  <div class="absolute left-14 top-[420px] flex items-center gap-5">
+    <img src="./images/icon.jpeg" class="w-25 h-25 rounded-full border-4 border-sky-100"/>
+    <div>
+      <div class="text-xl font-bold">Shisato Yano</div>
+      <div class="text-sm text-gray-400">自動運転システムエンジニア</div>
+    </div>
+  </div>
+</div>
+
+<!--
+5秒。タイトルを読むだけ。
+-->
+
+---
+
+## 自己紹介
+
+<div class="mt-6 grid grid-cols-[19rem_minmax(0,1fr)] gap-8 items-start">
+
+<div>
+  <div class="flex items-center gap-4">
+    <img src="./images/icon.jpeg" class="w-24 h-24 rounded-full border-4 border-sky-100"/>
+    <div>
+      <div class="text-2xl font-black">Shisato Yano</div>
+      <div class="mt-1 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400">自動運転システムエンジニア</div>
+    </div>
+  </div>
+  <div class="mt-4 flex flex-col gap-1 text-base">
+    <a href="https://x.com/4310sy" target="_blank" class="flex items-center gap-1 !text-gray-700 dark:!text-gray-300 !border-none">
+      <carbon-logo-x />@4310sy
+    </a>
+    <a href="https://github.com/ShisatoYano" target="_blank" class="flex items-center gap-1 !text-gray-700 dark:!text-gray-300 !border-none">
+      <carbon-logo-github />ShisatoYano
+    </a>
+  </div>
+  <div class="mt-4 flex items-center gap-3">
+    <img src="./images/deck_qr.svg" class="w-28 h-28" />
+    <div class="text-sm font-bold text-gray-500 dark:text-gray-400">この資料</div>
+  </div>
+</div>
+
+<div class="profile">
+  <div class="profile-label">WHAT I DO</div>
+  <div>船の自律航行システムのソフトウェア開発<br>自動運転の入門書OSSのメンテナ</div>
+
+  <div class="profile-label">CAREER</div>
+  <div class="career">
+    <span>2011–2023</span><span>日本</span><span>鉱山トラックの自動運転</span>
+    <span>2023–2025</span><span>中国</span><span>ソーラーパネルの自動搬送</span>
+    <span>2025–現在</span><span>日本</span><span>船の自律航行</span>
+  </div>
+
+  <div class="profile-label">ENVIRONMENT</div>
+  <div>Ubuntu / WezTerm / Neovim / Claude Code</div>
+
+  <div class="profile-label">SRE</div>
+  <div>存在自体を最近知った(恥)</div>
+</div>
+
+</div>
+
+<style>
+.profile {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1.1rem 1rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.profile-label {
+  font-weight: 900;
+  color: var(--yano-accent);
+}
+
+.career {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  column-gap: 1rem;
+}
+</style>
+
+<!--
+30秒。普段は船の自律航行のソフトを作っている。その前は鉱山トラック、中国でソーラーパネルの搬送と、ずっと自動運転。趣味で自動運転の入門書OSSのメンテナをしている。SREは最近知ったばかり。資料はQRから。
+-->
+
+---
+
+## PRの詰まりは、ルールを書くだけでなく<br>システム化すると減らせる
+
+<div class="agenda">
+  <div><span>1</span>OSSの紹介</div>
+  <div><span>2</span>これまでの流れと、詰まる場所</div>
+  <div><span>3</span>システム化した流れ</div>
+  <div><span>4</span>まだシステム化できていないこと</div>
+</div>
+
+<style>
+.agenda {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 3rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--yano-muted);
+}
+
+.agenda span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-right: 0.75rem;
+  border-radius: 9999px;
+  background: var(--yano-accent);
+  color: white;
+  font-size: 0.85rem;
+}
+</style>
+
+<!--
+15秒。今日伝えたいのはこの1文。この順番で話す。
+-->
+
+---
+
+## AutonomousVehicleControlBeginnersGuide
+
+<div class="mt-1 text-lg font-bold text-gray-500 dark:text-gray-400">自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
+
+<div class="mt-5 grid grid-cols-[17rem_minmax(0,1fr)] gap-10 items-center">
+
+<img src="./images/dwa.gif" class="sim" />
+
+<div>
+  <div class="stats">
+    <div><span class="stat-label">スター</span><span class="num">1,975</span></div>
+    <div><span class="stat-label">フォーク</span><span class="num">368</span></div>
+    <div><span class="stat-label">コントリビューター</span><span class="num">56人</span></div>
+  </div>
+  <div class="mt-1 text-xs text-gray-400">2026年12月6日時点、botを除く</div>
+  <div class="mt-5 text-xl font-bold">毎日のようにコントリビューションが届く</div>
+  <div v-click="1" class="mt-4 text-xl font-bold text-[var(--yano-muted)]">ありがたい。でも、ある問題が起き始めた</div>
+</div>
+
+</div>
+
+<KeyMessage v-click="2">コントリビューションを捌ききれず、詰まりが起きる</KeyMessage>
+
+<style>
+.sim {
+  width: 17rem;
+  height: 17rem;
+  padding: 0.25rem;
+  object-fit: contain;
+  background: white;
+  border: 1px solid color-mix(in srgb, var(--yano-muted) 40%, transparent);
+  border-radius: 0.375rem;
+}
+
+.stats {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.stats .num {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--yano-accent);
+}
+
+.stat-label {
+  display: inline-block;
+  width: 10rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--yano-muted);
+}
+</style>
+
+<!--
+30秒。作っているのはこの入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション。スターは約2,000、コントリビューターは56人で、毎日のように何か届く
+→ (クリック)ありがたい。でも問題が起き始めた
+→ (クリック)捌ききれずに詰まる
+-->
+
+---
+clicks: 6
+---
+
+## これまでの流れと、詰まる場所
+
+<PrFlow mode="jam" :stage="$clicks" class="mt-10" />
+
+<KeyMessage v-click="6">ルールを書くだけでは、詰まりは減らなかった</KeyMessage>
+
+<!--
+75秒。Issueを立てて、PRを出して、CIが回って、レビューして、マージして公開。この流れのあちこちで詰まる
+→ (クリック)Issueの段階。1つのIssueに複数のPRが来る。着手の宣言なしにいきなりPRが来る
+→ (クリック)1人が何本もPRを抱えて、どれも進まない
+→ (クリック)PRが重なると、CIのジョブが上限を超えて打ち切られる。貢献者からは自分のPRが落ちたように見える
+→ (クリック)レビューでは、テストの程度が分からず確認方法を聞き返す。レビュー後に止まったままのPRも残る
+→ (クリック)マージ後、サンプル一覧への追加が手作業
+→ (クリック)ガイドにルールは書いていた。それでも詰まりは減らなかった
+-->
+
+---
+clicks: 6
+---
+
+## システム化した流れ
+
+<PrFlow mode="system" :stage="$clicks" class="mt-12" />
+
+<KeyMessage v-click="6">言いにくいことは、システムがその場で伝える</KeyMessage>
+
+<!--
+80秒。同じ流れに仕組みを置いた。実線はシステム化済み、点線はルールだけ
+→ (クリック)Issueに /claim とコメントすると自動で担当になる。担当がいれば断る
+→ (クリック)PRを開くと PR_Evidence が本文の確認方法や画像を確かめ、落ちた理由と直し方をbotがコメントする
+→ (クリック)レビューは、AI(Claude Codeのレビュー用スキル)が30分ごとにPRを巡回して行い、投稿は自分が承認してから
+→ (クリック)マージ後はサンプル集を自動で作り直す
+→ (クリック)点線の3つはまだ手作業
+→ (クリック)人が言いにくいことを、システムがその場で伝える
+-->
+
+---
+
+## PRの詰まりは、ルールを書くだけでなく<br>システム化すると減らせる
+
+<div class="mt-8 grid grid-cols-2 gap-8">
+
+<div class="summary done">
+  <div class="summary-title">システム化できたこと</div>
+  <div><b>PRの前:</b> 着手前の担当決め(/claim)</div>
+  <div><b>PRのとき:</b> 事前チェックと、落ちた理由の通知(PR_Evidence)</div>
+  <div><b>PRの後:</b> AIによるレビューと、マージ後のサンプル集の更新</div>
+</div>
+
+<div class="summary todo">
+  <div class="summary-title">まだシステム化できていないこと</div>
+  <div>一人が同時に開けるPRの数の制限</div>
+  <div>更新が止まったPRのエスカレーションとクローズ</div>
+  <div>一度に回すCIの量の調整</div>
+</div>
+
+</div>
+
+<KeyMessage>良いアイディアがあれば、懇親会で教えてください</KeyMessage>
+
+<style>
+.summary {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.summary.done {
+  border: 2px solid var(--yano-accent);
+  background: var(--yano-accent-soft);
+}
+
+.summary.todo {
+  border: 2px dashed var(--yano-muted);
+}
+
+.summary-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--yano-accent);
+}
+
+.summary.todo .summary-title {
+  color: var(--yano-muted);
+}
+</style>
+
+<!--
+45秒。まとめ。ルールを書くだけでは詰まりは減らなかった。PRの前・最中・後の3か所はシステム化できた。PRの本数、止まったPRの扱い、CIの量はまだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。
+-->
