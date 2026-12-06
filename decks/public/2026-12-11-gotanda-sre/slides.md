@@ -122,40 +122,27 @@ layout: none
 
 ---
 
-## PRの詰まりは、ルールを書くだけでなく<br>システム化すると減らせる
+<div class="message">
 
-<div class="agenda">
-  <div><span>1</span>OSSの紹介</div>
-  <div><span>2</span>これまでの流れと、詰まる場所</div>
-  <div><span>3</span>システム化した流れ</div>
-  <div><span>4</span>まだシステム化できていないこと</div>
+## PRの詰まりは、<br>ルールを書くだけでなく<br>システム化すると減らせる
+
 </div>
 
 <style>
-.agenda {
+.message {
   display: grid;
-  gap: 0.6rem;
-  margin-top: 3rem;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--yano-muted);
+  place-content: center start;
+  height: 100%;
 }
 
-.agenda span {
-  display: inline-grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  margin-right: 0.75rem;
-  border-radius: 9999px;
-  background: var(--yano-accent);
-  color: white;
-  font-size: 0.85rem;
+.message h2 {
+  font-size: 3rem;
+  line-height: 1.35;
 }
 </style>
 
 <!--
-15秒。今日伝えたいのはこの1文。この順番で話す。
+15秒。今日伝えたいのはこの1文。
 -->
 
 ---
@@ -237,26 +224,27 @@ clicks: 6
 → (クリック)PRが重なると、CIのジョブが上限を超えて打ち切られる。コントリビューターからは自分のPRが落ちたように見える
 → (クリック)レビューでは、テストの程度が分からず確認方法を聞き返す。レビュー後に止まったままのPRも残る
 → (クリック)マージ後、サンプル集への追加が手作業
-→ (クリック)ガイドにルールは書いていた。それでも詰まりは減らなかった
+→ (クリック)ガイドやIssueのコメントでルールを伝えていた。それでも詰まりは減らなかった
 -->
 
 ---
-clicks: 6
+clicks: 7
 ---
 
 ## システム化した流れ
 
 <PrFlow mode="system" :stage="$clicks" class="mt-12" />
 
-<KeyMessage v-click="6">言いにくいことは、システムがその場で伝える</KeyMessage>
+<KeyMessage v-click="7">言いにくいことは、システムがその場で伝える</KeyMessage>
 
 <!--
 80秒。同じ流れに仕組みを置いた。実線はシステム化済み、点線はルールだけ
 → (クリック)Issueに /claim とコメントすると自動で担当になる。担当がいれば断る
 → (クリック)PRを開くと PR_Evidence が本文の確認方法や画像を確かめ、落ちた理由と直し方をbotがコメントする
+→ (クリック)PRごとのCIジョブは12個から4個に減らした
 → (クリック)レビューは、AI(Claude Codeのレビュー用スキル)が30分ごとにPRを巡回して行い、投稿は自分が承認してから
 → (クリック)マージ後はサンプル集を自動で作り直す
-→ (クリック)点線の3つはまだ手作業
+→ (クリック)点線の3つはまだ手作業。CIの量も、負荷に合わせた調整は手で行う
 → (クリック)人が言いにくいことを、システムがその場で伝える
 -->
 
@@ -275,7 +263,7 @@ clicks: 6
 
 <div class="summary todo">
   <div class="summary-title">まだシステム化できていないこと</div>
-  <div>一人が同時に開けるPRの数の制限</div>
+  <div><span class="num">1人</span>が同時に開けるPRの数の制限</div>
   <div>更新が止まったPRの催促とクローズ</div>
   <div>一度に回すCIジョブの量の調整</div>
 </div>
@@ -283,6 +271,11 @@ clicks: 6
 </div>
 
 <KeyMessage>良いアイディアがあれば、懇親会で教えてください</KeyMessage>
+
+<div class="closing-qr">
+  <img src="./images/deck_qr.svg" />
+  <div>この資料</div>
+</div>
 
 <style>
 .summary {
@@ -313,6 +306,24 @@ clicks: 6
 
 .summary.todo .summary-title {
   color: var(--yano-muted);
+}
+
+/* 下中央のKeyMessageと横に並ぶよう、右下の角に置く */
+.closing-qr {
+  position: absolute;
+  right: 3.5rem;
+  bottom: 1.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yano-muted);
+}
+
+.closing-qr img {
+  width: 6rem;
+  height: 6rem;
 }
 </style>
 

@@ -12,7 +12,7 @@ const n = (s: string) => `<span class="num">${s}</span>`
 const jams = [
   { at: 1, col: 1, lines: [`① ${n('1つ')}のIssueに複数のPR`, '② 着手の宣言をせずにPRが来る'] },
   { at: 2, col: 2, lines: [`③ ${n('1人')}が何本もPRを抱える`] },
-  { at: 3, col: 3, lines: ['④ PRが重なると、ジョブが打ち切られる(コントリビューターには失敗に見える)'] },
+  { at: 3, col: 3, lines: ['④ PRが重なるとジョブが打ち切られ、失敗に見える'] },
   { at: 4, col: 4, lines: ['⑤ テストの程度が分からず、確認方法を聞き返す往復', '⑥ レビュー後に止まったままのPR'] },
   { at: 5, col: 5, wide: true, lines: ['⑦ サンプル集への追加が手作業'] },
 ]
@@ -20,11 +20,12 @@ const jams = [
 const systems = [
   { at: 1, col: 1, between: true, solid: true, ref: '①②', title: '着手前の担当決め', code: '/claim' },
   { at: 2, col: 2, between: true, solid: true, ref: '⑤', title: '事前チェック', code: 'PR_Evidence', note: '落ちた理由と直し方をbotがPRにコメント' },
-  { at: 3, col: 4, solid: true, title: 'AIレビュー' },
-  { at: 4, col: 5, between: true, wide: true, solid: true, ref: '⑦', title: 'サンプル集の自動生成', code: 'Update_Examples_Gallery', note: '全シミュレーションの動作をひと目で見渡せる' },
-  { at: 5, col: 2, solid: false, ref: '③', title: `同時に開けるPRは${n('2本')}まで` },
-  { at: 5, col: 3, solid: false, ref: '④', title: `PRごとのジョブを${n('12個')}→${n('4個')}に`, note: '量の調整は手作業' },
-  { at: 5, col: 4, solid: false, ref: '⑥', title: `止まったPRは${n('14日')}で催促、${n('28日')}でクローズ` },
+  { at: 3, col: 3, solid: true, ref: '④', title: `PRごとのジョブを${n('12個')}→${n('4個')}に` },
+  { at: 4, col: 4, solid: true, title: 'AIレビュー' },
+  { at: 5, col: 5, between: true, wide: true, solid: true, ref: '⑦', title: 'サンプル集の自動生成', code: 'Update_Examples_Gallery', note: '全シミュレーションの動作をひと目で見渡せる' },
+  { at: 6, col: 2, solid: false, ref: '③', title: `同時に開けるPRは${n('2本')}まで` },
+  { at: 6, col: 3, solid: false, title: '負荷に合わせた量の調整は手作業' },
+  { at: 6, col: 4, solid: false, ref: '⑥', title: `止まったPRは${n('14日')}で催促、${n('28日')}でクローズ` },
 ]
 
 const jammed = (col: number) =>
@@ -179,8 +180,6 @@ const jammed = (col: number) =>
   font-weight: 700;
   line-height: 1.35;
   word-break: auto-phrase;
-  /* auto-phrase は文節の途中で折らないため、列幅より長い語がはみ出す */
-  overflow-wrap: anywhere;
 }
 
 /* 出す前も場所を取っておき、クリックで図が動かないようにする */
