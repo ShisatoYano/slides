@@ -6,22 +6,25 @@ const props = defineProps<{
 
 const steps = ['Issue起票', 'PR', 'CI', 'レビュー', 'マージ', '公開']
 
+// v-html で出すため、ここには外部から来る文字列を入れない
+const n = (s: string) => `<span class="num">${s}</span>`
+
 const jams = [
-  { at: 1, col: 1, lines: ['① 1つのIssueに複数のPR', '② 着手の宣言をせずにPRが来る'] },
-  { at: 2, col: 2, lines: ['⑤ 1人が何本もPRを抱える'] },
-  { at: 3, col: 3, lines: ['⑦ PRが重なると、ジョブが打ち切られる(貢献者には失敗に見える)'] },
-  { at: 4, col: 4, lines: ['③ テストの程度が分からず、確認方法を聞き返す往復', '④ レビュー後に止まったままのPR'] },
-  { at: 5, col: 5, wide: true, lines: ['⑥ サンプル一覧への追加が手作業'] },
+  { at: 1, col: 1, lines: [`① ${n('1つ')}のIssueに複数のPR`, '② 着手の宣言をせずにPRが来る'] },
+  { at: 2, col: 2, lines: [`③ ${n('1人')}が何本もPRを抱える`] },
+  { at: 3, col: 3, lines: ['④ PRが重なると、ジョブが打ち切られる(コントリビューターには失敗に見える)'] },
+  { at: 4, col: 4, lines: ['⑤ テストの程度が分からず、確認方法を聞き返す往復', '⑥ レビュー後に止まったままのPR'] },
+  { at: 5, col: 5, wide: true, lines: ['⑦ サンプル集への追加が手作業'] },
 ]
 
 const systems = [
   { at: 1, col: 1, between: true, solid: true, ref: '①②', title: '着手前の担当決め', code: '/claim' },
-  { at: 2, col: 2, between: true, solid: true, ref: '③', title: '事前チェック', code: 'PR_Evidence', note: '落ちた理由と直し方をbotがPRにコメント' },
-  { at: 3, col: 4, solid: true, ref: '③', title: 'AIレビュー' },
-  { at: 4, col: 5, between: true, wide: true, solid: true, ref: '⑥', title: 'サンプル集の自動生成', code: 'Update_Examples_Gallery', note: '全シミュレーションの動作をひと目で見渡せる' },
-  { at: 5, col: 2, solid: false, ref: '⑤', title: '同時に開けるPRは2本まで' },
-  { at: 5, col: 3, solid: false, ref: '⑦', title: 'PRごとのジョブを12個→4個に', note: '量の調整は手作業' },
-  { at: 5, col: 4, solid: false, ref: '④', title: '止まったPRは14日で催促、28日でクローズ' },
+  { at: 2, col: 2, between: true, solid: true, ref: '⑤', title: '事前チェック', code: 'PR_Evidence', note: '落ちた理由と直し方をbotがPRにコメント' },
+  { at: 3, col: 4, solid: true, title: 'AIレビュー' },
+  { at: 4, col: 5, between: true, wide: true, solid: true, ref: '⑦', title: 'サンプル集の自動生成', code: 'Update_Examples_Gallery', note: '全シミュレーションの動作をひと目で見渡せる' },
+  { at: 5, col: 2, solid: false, ref: '③', title: `同時に開けるPRは${n('2本')}まで` },
+  { at: 5, col: 3, solid: false, ref: '④', title: `PRごとのジョブを${n('12個')}→${n('4個')}に`, note: '量の調整は手作業' },
+  { at: 5, col: 4, solid: false, ref: '⑥', title: `止まったPRは${n('14日')}で催促、${n('28日')}でクローズ` },
 ]
 
 const jammed = (col: number) =>
@@ -43,7 +46,7 @@ const jammed = (col: number) =>
         :class="{ shown: stage >= s.at, solid: s.solid, wide: s.wide }"
         :style="{ gridColumn: `${s.col} / ${s.col + 2}` }"
       >
-        <div class="title"><span class="ref">{{ s.ref }}</span>{{ s.title }}</div>
+        <div class="title"><span v-if="s.ref" class="ref">{{ s.ref }}</span><span v-html="s.title" /></div>
         <code v-if="s.code">{{ s.code }}</code>
         <div v-if="s.note" class="note">{{ s.note }}</div>
       </div>
@@ -65,7 +68,7 @@ const jammed = (col: number) =>
         :class="{ shown: stage >= j.at }"
         :style="{ gridColumn: j.wide ? `${j.col} / ${j.col + 2}` : j.col }"
       >
-        <div v-for="line in j.lines" :key="line" class="card jam">{{ line }}</div>
+        <div v-for="line in j.lines" :key="line" class="card jam" v-html="line" />
       </div>
     </template>
 
@@ -82,7 +85,7 @@ const jammed = (col: number) =>
           class="card system"
           :class="{ shown: stage >= s.at, solid: s.solid }"
         >
-          <div class="title"><span class="ref">{{ s.ref }}</span>{{ s.title }}</div>
+          <div class="title"><span v-if="s.ref" class="ref">{{ s.ref }}</span><span v-html="s.title" /></div>
           <div v-if="s.note" class="note">{{ s.note }}</div>
         </div>
       </div>
@@ -176,6 +179,8 @@ const jammed = (col: number) =>
   font-weight: 700;
   line-height: 1.35;
   word-break: auto-phrase;
+  /* auto-phrase は文節の途中で折らないため、列幅より長い語がはみ出す */
+  overflow-wrap: anywhere;
 }
 
 /* 出す前も場所を取っておき、クリックで図が動かないようにする */

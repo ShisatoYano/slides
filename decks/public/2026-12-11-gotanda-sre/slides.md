@@ -234,9 +234,9 @@ clicks: 6
 75秒。Issueを立てて、PRを出して、CIが回って、レビューして、マージして公開。この流れのあちこちで詰まる
 → (クリック)Issueの段階。1つのIssueに複数のPRが来る。着手の宣言なしにいきなりPRが来る
 → (クリック)1人が何本もPRを抱えて、どれも進まない
-→ (クリック)PRが重なると、CIのジョブが上限を超えて打ち切られる。貢献者からは自分のPRが落ちたように見える
+→ (クリック)PRが重なると、CIのジョブが上限を超えて打ち切られる。コントリビューターからは自分のPRが落ちたように見える
 → (クリック)レビューでは、テストの程度が分からず確認方法を聞き返す。レビュー後に止まったままのPRも残る
-→ (クリック)マージ後、サンプル一覧への追加が手作業
+→ (クリック)マージ後、サンプル集への追加が手作業
 → (クリック)ガイドにルールは書いていた。それでも詰まりは減らなかった
 -->
 
@@ -264,20 +264,20 @@ clicks: 6
 
 ## PRの詰まりは、ルールを書くだけでなく<br>システム化すると減らせる
 
-<div class="mt-8 grid grid-cols-2 gap-8">
+<div class="mt-8 grid grid-cols-2 gap-8" lang="ja">
 
 <div class="summary done">
   <div class="summary-title">システム化できたこと</div>
-  <div><b>PRの前:</b> 着手前の担当決め(/claim)</div>
-  <div><b>PRのとき:</b> 事前チェックと、落ちた理由の通知(PR_Evidence)</div>
-  <div><b>PRの後:</b> AIによるレビューと、マージ後のサンプル集の更新</div>
+  <div>着手前の担当決め(/claim)</div>
+  <div>事前チェックと、落ちた理由の通知(PR_Evidence)</div>
+  <div>AIによるレビューと、マージ後のサンプル集の更新</div>
 </div>
 
 <div class="summary todo">
   <div class="summary-title">まだシステム化できていないこと</div>
   <div>一人が同時に開けるPRの数の制限</div>
-  <div>更新が止まったPRのエスカレーションとクローズ</div>
-  <div>一度に回すCIの量の調整</div>
+  <div>更新が止まったPRの催促とクローズ</div>
+  <div>一度に回すCIジョブの量の調整</div>
 </div>
 
 </div>
@@ -293,6 +293,7 @@ clicks: 6
   border-radius: 0.5rem;
   font-size: 1rem;
   line-height: 1.45;
+  word-break: auto-phrase;
 }
 
 .summary.done {
