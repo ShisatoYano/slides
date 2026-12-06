@@ -17,7 +17,7 @@ fonts:
   serif: Noto Serif JP
   mono: JetBrains Mono
   weights: '400,500,700,900'
-# ~/slides/addons の自作部品。Slidevはデッキのフォルダの「親」を起点に解決するため、../ は2つで ~/slides に届く
+# Slidevはデッキのフォルダの「親」を起点に解決するため、../ は2つで ~/slides に届く
 addons:
   - ../../addons/slidev-addon-yano
 # 先読みはビルドで名前が変わる前の画像パスを使い404になるだけなので止める

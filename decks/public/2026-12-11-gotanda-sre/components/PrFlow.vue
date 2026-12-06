@@ -1,4 +1,3 @@
-<!-- PRを受け入れる流れの図。mode="jam" は詰まる場所、mode="system" は置いた仕組みを、stage(スライドの $clicks)に合わせて出す -->
 <script setup lang="ts">
 const props = defineProps<{
   mode: 'jam' | 'system'
@@ -7,7 +6,6 @@ const props = defineProps<{
 
 const steps = ['Issue起票', 'PR', 'CI', 'レビュー', 'マージ', '公開']
 
-// col は図の6列のどこに置くか。'gap' は2つの箱の間(col と col+1 の間)に置く
 const jams = [
   { at: 1, col: 1, lines: ['① 1つのIssueに複数のPR', '② 着手の宣言をせずにPRが来る'] },
   { at: 2, col: 2, lines: ['⑤ 1人が何本もPRを抱える'] },
@@ -17,10 +15,10 @@ const jams = [
 ]
 
 const systems = [
-  { at: 1, col: 1, gap: true, solid: true, ref: '①②', title: '着手前の担当決め', code: '/claim' },
-  { at: 2, col: 2, gap: true, solid: true, ref: '③', title: '事前チェック', code: 'PR_Evidence', note: '落ちた理由と直し方をbotがPRにコメント' },
+  { at: 1, col: 1, between: true, solid: true, ref: '①②', title: '着手前の担当決め', code: '/claim' },
+  { at: 2, col: 2, between: true, solid: true, ref: '③', title: '事前チェック', code: 'PR_Evidence', note: '落ちた理由と直し方をbotがPRにコメント' },
   { at: 3, col: 4, solid: true, ref: '③', title: 'AIレビュー' },
-  { at: 4, col: 5, gap: true, wide: true, solid: true, ref: '⑥', title: 'サンプル集の自動生成', code: 'Update_Examples_Gallery', note: '全シミュレーションの動作をひと目で見渡せる' },
+  { at: 4, col: 5, between: true, wide: true, solid: true, ref: '⑥', title: 'サンプル集の自動生成', code: 'Update_Examples_Gallery', note: '全シミュレーションの動作をひと目で見渡せる' },
   { at: 5, col: 2, solid: false, ref: '⑤', title: '同時に開けるPRは2本まで' },
   { at: 5, col: 3, solid: false, ref: '⑦', title: 'PRごとのジョブを12個→4個に', note: '量の調整は手作業' },
   { at: 5, col: 4, solid: false, ref: '④', title: '止まったPRは14日で催促、28日でクローズ' },
@@ -39,7 +37,7 @@ const jammed = (col: number) =>
 
     <template v-if="mode === 'system'">
       <div
-        v-for="(s, i) in systems.filter(s => s.gap)"
+        v-for="(s, i) in systems.filter(s => s.between)"
         :key="'g' + i"
         class="card system between"
         :class="{ shown: stage >= s.at, solid: s.solid, wide: s.wide }"
@@ -79,7 +77,7 @@ const jammed = (col: number) =>
         :style="{ gridColumn: col }"
       >
         <div
-          v-for="(s, i) in systems.filter(s => !s.gap && s.col === col)"
+          v-for="(s, i) in systems.filter(s => !s.between && s.col === col)"
           :key="i"
           class="card system"
           :class="{ shown: stage >= s.at, solid: s.solid }"
@@ -163,7 +161,7 @@ const jammed = (col: number) =>
   grid-row: 1;
   align-self: end;
   justify-self: center;
-  /* 隣り合う2枚(/claim と PR_Evidence)の中心の間隔は箱1つ+矢印1つ分なので、それより狭くして重ならないようにする */
+  /* 隣の .between との中心間隔(1列+column-gap)より狭くし、重ならないようにする */
   width: 9rem;
 }
 
