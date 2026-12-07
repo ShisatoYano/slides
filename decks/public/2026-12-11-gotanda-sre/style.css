@@ -2,3 +2,8 @@
 :root {
   --yano-font-heading: 'Yomogi', var(--slidev-font-sans, sans-serif);
 }
+
+/* Yomogi は 400 のみで、font-weight を上げると疑似太字になるため、縁取りで線を太く見せる */
+.slidev-page {
+  -webkit-text-stroke: 0.015em currentColor;
+}
