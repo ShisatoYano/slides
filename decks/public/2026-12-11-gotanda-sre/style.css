@@ -1,0 +1,4 @@
+/* アドオンの見出し用フォント(Zen Kaku Gothic New)を、このデッキだけ本文と同じ手書き風にする */
+:root {
+  --yano-font-heading: 'Yomogi', var(--slidev-font-sans, sans-serif);
+}

@@ -10,13 +10,12 @@ seoMeta:
   ogImage: https://shisatoyano.github.io/slides/2026-12-11-gotanda-sre/og-image.png
   ogUrl: https://shisatoyano.github.io/slides/2026-12-11-gotanda-sre/
   twitterCard: summary_large_image
-# 日本語がGoogle Fonts側の欧文フォントにフォールバックして崩れないよう、和文フォントを明示する
-# 2つ目の Zen Kaku Gothic New は見出し用。アドオンの --yano-font-heading が使う
+# 見出しも本文と同じ Yomogi にするため、style.css で --yano-font-heading を上書きしている
+# Yomogi には 400 しかないため、700・900 の指定はブラウザが疑似太字にする
 fonts:
-  sans: IBM Plex Sans JP,Zen Kaku Gothic New
-  serif: Noto Serif JP
+  sans: Yomogi
   mono: JetBrains Mono
-  weights: '400,500,700,900'
+  weights: '400'
 # Slidevはデッキのフォルダの「親」を起点に解決するため、../ は2つで ~/slides に届く
 addons:
   - ../../addons/slidev-addon-yano
