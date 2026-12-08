@@ -36,7 +36,7 @@ layout: none
   <div class="absolute left-14 right-14 top-[392px] flex items-center justify-between">
     <div>
       <div class="text-xl font-bold">Shisato Yano</div>
-      <div class="text-sm text-gray-400">自動運転システムエンジニア</div>
+      <div class="text-sm text-gray-400">自動運転エンジニア @ Eight Knot Inc.</div>
     </div>
     <img src="./images/icon.jpeg" class="w-32 h-32 rounded-full border-4 border-sky-100"/>
   </div>
