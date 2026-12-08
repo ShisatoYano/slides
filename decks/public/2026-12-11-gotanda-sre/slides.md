@@ -29,7 +29,7 @@ layout: none
 <div class="relative px-14 pt-12">
 
   <div class="mt-14">
-    <h1 class="!text-4xl !font-black !leading-tight text-[var(--yano-accent)]">OSSコントリビューションの渋滞を防ぐ<br>交通インフラ整備</h1>
+    <h1 class="!text-4xl !font-black !leading-tight text-[var(--yano-accent)]"><span class="text-[var(--yano-emphasis)]" style="-webkit-text-stroke: 0.03em currentColor">OSSコントリビューションの渋滞</span>を防ぐ<br>交通インフラ整備</h1>
     <div class="mt-4 text-lg font-bold text-gray-400">gotanda.sre#2 2026.12.11</div>
   </div>
 
