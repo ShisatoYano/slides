@@ -33,12 +33,12 @@ layout: none
     <div class="mt-4 text-lg font-bold text-gray-400">gotanda.sre#2 2026.12.11</div>
   </div>
 
-  <div class="absolute left-14 top-[420px] flex items-center gap-5">
-    <img src="./images/icon.jpeg" class="w-25 h-25 rounded-full border-4 border-sky-100"/>
-    <div>
+  <div class="absolute right-14 top-[392px] flex items-center gap-5">
+    <div class="text-right">
       <div class="text-xl font-bold">Shisato Yano</div>
       <div class="text-sm text-gray-400">自動運転システムエンジニア</div>
     </div>
+    <img src="./images/icon.jpeg" class="w-32 h-32 rounded-full border-4 border-sky-100"/>
   </div>
 </div>
 
