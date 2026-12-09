@@ -60,7 +60,7 @@ layout: none
       <div class="mt-1 text-base whitespace-nowrap text-gray-500 dark:text-gray-400">自動運転エンジニア<br>@ Eight Knot Inc.</div>
     </div>
   </div>
-  <div class="mt-2 flex flex-col leading-tight text-xl">
+  <div class="mt-6 flex flex-col gap-2 text-xl">
     <a href="https://x.com/4310sy" target="_blank" class="flex items-center gap-1 !text-gray-700 dark:!text-gray-300 !border-none">
       <carbon-logo-x />@4310sy
     </a>
@@ -68,7 +68,7 @@ layout: none
       <carbon-logo-github />ShisatoYano
     </a>
   </div>
-  <div class="mt-1 flex items-center gap-3">
+  <div class="mt-6 flex items-center gap-3">
     <img src="./images/deck_qr.svg" class="w-28 h-28" />
     <div class="text-sm font-bold text-gray-500 dark:text-gray-400">この資料</div>
   </div>
@@ -80,9 +80,9 @@ layout: none
 
   <div class="profile-label">CAREER</div>
   <div class="career">
-    <span>2011–2023</span><span>日本</span><span>鉱山トラックの自動運転</span>
-    <span>2023–2025</span><span>中国</span><span>ソーラーパネルの自動搬送</span>
-    <span>2025–現在</span><span>日本</span><span>船の自律航行</span>
+    <span>2011–2023</span><span><img src="./images/flag-jp.svg" alt="日本" class="flag" /></span><span>鉱山トラックの自動運転</span>
+    <span>2023–2025</span><span><img src="./images/flag-cn.svg" alt="中国" class="flag" /></span><span>ソーラーパネルの自動搬送</span>
+    <span>2025–現在</span><span><img src="./images/flag-jp.svg" alt="日本" class="flag" /></span><span>船の自律航行</span>
   </div>
 
   <div class="profile-label">ENVIRONMENT</div>
@@ -97,8 +97,8 @@ layout: none
 <style>
 .profile {
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  gap: 2rem 1rem;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  gap: 3.1rem 1rem;
   font-size: 1.2rem;
   line-height: 1.6;
 }
@@ -113,12 +113,21 @@ layout: none
 .career {
   display: grid;
   grid-template-columns: auto auto 1fr;
+  align-items: center;
   column-gap: 1rem;
+}
+
+.flag {
+  display: block;
+  height: 1.1em;
+  border: 1px solid color-mix(in srgb, var(--yano-muted) 50%, transparent);
 }
 </style>
 
 <!--
 30秒。普段は船の自律航行のソフトを作っている。その前は鉱山トラック、中国でソーラーパネルの搬送と、ずっと自動運転。趣味で自動運転の入門書OSSのメンテナをしている。SREは最近知ったばかり。資料はQRから。
+
+国旗: flag-icons(https://github.com/lipis/flag-icons、MIT License)
 -->
 
 ---
