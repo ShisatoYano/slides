@@ -106,6 +106,7 @@ layout: none
 .profile-label {
   /* Yomogi は 400 のみ。太字にすると疑似太字で別の書体に見える */
   font-weight: 400;
+  -webkit-text-stroke: 0.03em currentColor;
   color: var(--yano-accent);
 }
 
