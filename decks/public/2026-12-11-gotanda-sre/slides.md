@@ -69,7 +69,7 @@ layout: none
     </a>
   </div>
   <div class="mt-6 flex items-center gap-3">
-    <img src="./images/deck_qr.svg" class="w-40 h-40" />
+    <img src="./images/deck_qr.svg" class="w-28 h-28" />
     <div class="text-sm font-bold text-gray-500 dark:text-gray-400">この資料</div>
   </div>
 </div>
