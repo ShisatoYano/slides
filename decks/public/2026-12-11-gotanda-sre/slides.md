@@ -143,21 +143,21 @@ layout: none
 
 ## AutonomousVehicleControlBeginnersGuide
 
-<div class="mt-1 text-lg font-bold text-gray-500 dark:text-gray-400">自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
+<div class="mt-1 text-lg thick text-gray-500 dark:text-gray-400">自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
 
-<div class="mt-5 grid grid-cols-[17rem_minmax(0,1fr)] gap-10 items-center">
+<div class="mt-5 grid grid-cols-[21rem_minmax(0,1fr)] gap-10 items-center">
 
 <img src="./images/dwa.gif" class="sim" />
 
 <div>
   <div class="stats">
-    <div><span class="stat-label">スター</span><span class="num">1,975</span></div>
-    <div><span class="stat-label">フォーク</span><span class="num">368</span></div>
-    <div><span class="stat-label">コントリビューター</span><span class="num">56人</span></div>
+    <div><span class="stat-label">スター</span><span class="num">1,980</span></div>
+    <div><span class="stat-label">フォーク</span><span class="num">367</span></div>
+    <div><span class="stat-label">コントリビューター</span><span class="num">57人</span></div>
   </div>
-  <div class="mt-1 text-xs text-gray-400">2026年12月6日時点、botを除く</div>
-  <div class="mt-5 text-xl font-bold">毎日のようにコントリビューションが届く</div>
-  <div v-click="1" class="mt-4 text-xl font-bold text-[var(--yano-muted)]">ありがたい。でも、ある問題が起き始めた</div>
+  <div class="mt-1 text-xs text-gray-400">2026年12月10日時点、botを除く</div>
+  <div class="mt-5 text-xl thick">毎日のようにコントリビューションが届く</div>
+  <div v-click="1" class="mt-4 text-xl thick text-[var(--yano-muted)]">ありがたい。でも、ある問題が起き始めた</div>
 </div>
 
 </div>
@@ -166,8 +166,8 @@ layout: none
 
 <style>
 .sim {
-  width: 17rem;
-  height: 17rem;
+  width: 21rem;
+  height: 21rem;
   padding: 0.25rem;
   object-fit: contain;
   background: white;
@@ -190,13 +190,19 @@ layout: none
   display: inline-block;
   width: 10rem;
   font-size: 1rem;
-  font-weight: 700;
   color: var(--yano-muted);
+}
+
+/* 2枚目の項目名と同じく、疑似太字を避けて縁取りで太く見せる */
+.thick,
+.stat-label {
+  font-weight: 400;
+  -webkit-text-stroke: 0.03em currentColor;
 }
 </style>
 
 <!--
-30秒。作っているのはこの入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション。スターは約2,000、コントリビューターは56人で、毎日のように何か届く
+30秒。作っているのはこの入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション。スターは約2,000、コントリビューターは57人で、毎日のように何か届く
 → (クリック)ありがたい。でも問題が起き始めた
 → (クリック)捌ききれずに詰まる
 -->
