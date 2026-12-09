@@ -50,17 +50,17 @@ layout: none
 
 ## 自己紹介
 
-<div class="mt-8 grid grid-cols-[20rem_minmax(0,1fr)] gap-6 items-start">
+<div class="mt-8 grid grid-cols-[20rem_minmax(0,1fr)] gap-8 items-start">
 
 <div>
   <div class="flex items-center gap-3">
     <img src="./images/icon.jpeg" class="w-34 h-34 rounded-full border-4 border-sky-100"/>
     <div>
-      <div class="text-[1.75rem] font-black whitespace-nowrap">Shisato Yano</div>
+      <div class="text-[1.6rem] font-black whitespace-nowrap">Shisato Yano</div>
       <div class="mt-1 text-base whitespace-nowrap text-gray-500 dark:text-gray-400">自動運転エンジニア<br>@ Eight Knot Inc.</div>
     </div>
   </div>
-  <div class="mt-6 flex flex-col gap-2 text-xl">
+  <div class="mt-2 flex flex-col leading-tight text-xl">
     <a href="https://x.com/4310sy" target="_blank" class="flex items-center gap-1 !text-gray-700 dark:!text-gray-300 !border-none">
       <carbon-logo-x />@4310sy
     </a>
@@ -68,7 +68,7 @@ layout: none
       <carbon-logo-github />ShisatoYano
     </a>
   </div>
-  <div class="mt-6 flex items-center gap-3">
+  <div class="mt-1 flex items-center gap-3">
     <img src="./images/deck_qr.svg" class="w-28 h-28" />
     <div class="text-sm font-bold text-gray-500 dark:text-gray-400">この資料</div>
   </div>
