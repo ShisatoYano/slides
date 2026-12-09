@@ -141,31 +141,6 @@ layout: none
 
 ---
 
-<div class="message">
-
-## PRの詰まりは、<br>ルールを書くだけでなく<br>システム化すると減らせる
-
-</div>
-
-<style>
-.message {
-  display: grid;
-  place-content: center start;
-  height: 100%;
-}
-
-.message h2 {
-  font-size: 3rem;
-  line-height: 1.35;
-}
-</style>
-
-<!--
-15秒。今日伝えたいのはこの1文。
--->
-
----
-
 ## AutonomousVehicleControlBeginnersGuide
 
 <div class="mt-1 text-lg font-bold text-gray-500 dark:text-gray-400">自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
@@ -348,4 +323,30 @@ clicks: 7
 
 <!--
 45秒。まとめ。ルールを書くだけでは詰まりは減らなかった。PRの前・最中・後の3か所はシステム化できた。PRの本数、止まったPRの扱い、CIの量はまだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。
+-->
+
+---
+
+<div class="message">
+
+## PRの詰まりは、<br>ルールを書くだけでなく<br>システム化すると減らせる
+
+</div>
+
+<style>
+.message {
+  display: grid;
+  place-content: center start;
+  height: 100%;
+}
+
+.message h2 {
+  font-size: 3rem;
+  line-height: 1.35;
+}
+</style>
+
+<!--
+仮置き: 位置と中身は最後に決める
+15秒。今日伝えたいのはこの1文。
 -->
