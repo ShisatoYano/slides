@@ -80,9 +80,9 @@ layout: none
 
   <div class="profile-label">CAREER</div>
   <div class="career">
-    <span>2011–2023</span><span><img src="./images/flag-jp.svg" alt="日本" class="flag" /></span><span>鉱山トラックの自動運転<ph-truck class="job-icon" /></span>
-    <span>2023–2025</span><span><img src="./images/flag-cn.svg" alt="中国" class="flag" /></span><span>ソーラーパネルの自動搬送<ph-solar-panel class="job-icon" /></span>
-    <span>2025–現在</span><span><img src="./images/flag-jp.svg" alt="日本" class="flag" /></span><span>船の自律航行<ph-boat class="job-icon" /></span>
+    <span>2011–2023</span><span><img src="./images/flag-jp.svg" alt="日本" class="flag" /></span><span>鉱山トラックの自動運転<ph-truck-fill class="job-icon" /></span>
+    <span>2023–2025</span><span><img src="./images/flag-cn.svg" alt="中国" class="flag" /></span><span>ソーラーパネルの自動搬送<ph-solar-panel-fill class="job-icon" /></span>
+    <span>2025–現在</span><span><img src="./images/flag-jp.svg" alt="日本" class="flag" /></span><span>船の自律航行<ph-boat-fill class="job-icon" /></span>
   </div>
 
   <div class="profile-label">ENVIRONMENT</div>
@@ -114,15 +114,16 @@ layout: none
   display: grid;
   grid-template-columns: auto auto 1fr;
   align-items: center;
-  column-gap: 0.6rem;
+  column-gap: 0.5rem;
   white-space: nowrap;
 }
 
 .job-icon {
-  width: 1em;
-  height: 1em;
-  margin-left: 0.25em;
-  vertical-align: -0.125em;
+  width: 1.3em;
+  height: 1.3em;
+  margin-left: 0.2em;
+  vertical-align: -0.25em;
+  color: var(--yano-accent);
 }
 
 .flag {
