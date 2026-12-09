@@ -50,17 +50,17 @@ layout: none
 
 ## 自己紹介
 
-<div class="mt-6 grid grid-cols-[19rem_minmax(0,1fr)] gap-8 items-start">
+<div class="mt-8 grid grid-cols-[19rem_minmax(0,1fr)] gap-8 items-start">
 
 <div>
   <div class="flex items-center gap-4">
-    <img src="./images/icon.jpeg" class="w-24 h-24 rounded-full border-4 border-sky-100"/>
+    <img src="./images/icon.jpeg" class="w-28 h-28 rounded-full border-4 border-sky-100"/>
     <div>
       <div class="text-2xl font-black">Shisato Yano</div>
-      <div class="mt-1 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400">自動運転システムエンジニア</div>
+      <div class="mt-1 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400">自動運転エンジニア<br>@ Eight Knot Inc.</div>
     </div>
   </div>
-  <div class="mt-4 flex flex-col gap-1 text-base">
+  <div class="mt-6 flex flex-col gap-2 text-lg">
     <a href="https://x.com/4310sy" target="_blank" class="flex items-center gap-1 !text-gray-700 dark:!text-gray-300 !border-none">
       <carbon-logo-x />@4310sy
     </a>
@@ -68,8 +68,8 @@ layout: none
       <carbon-logo-github />ShisatoYano
     </a>
   </div>
-  <div class="mt-4 flex items-center gap-3">
-    <img src="./images/deck_qr.svg" class="w-28 h-28" />
+  <div class="mt-6 flex items-center gap-3">
+    <img src="./images/deck_qr.svg" class="w-40 h-40" />
     <div class="text-sm font-bold text-gray-500 dark:text-gray-400">この資料</div>
   </div>
 </div>
@@ -97,14 +97,15 @@ layout: none
 <style>
 .profile {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  gap: 1.1rem 1rem;
-  font-size: 1.05rem;
-  line-height: 1.5;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 2rem 1rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
 }
 
 .profile-label {
-  font-weight: 900;
+  /* Yomogi は 400 のみ。太字にすると疑似太字で別の書体に見える */
+  font-weight: 400;
   color: var(--yano-accent);
 }
 
