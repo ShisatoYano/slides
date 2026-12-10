@@ -279,7 +279,7 @@ clicks: 7
 clicks: 6
 ---
 
-## 渋滞を解消するためのインフラを整備した新フロー
+## 渋滞を解消するためのインフラ整備
 
 <ContribRing mode="system" :stage="$clicks" class="mt-4" />
 

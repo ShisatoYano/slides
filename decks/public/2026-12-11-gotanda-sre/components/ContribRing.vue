@@ -304,11 +304,12 @@ const borderShift = (i: number) => translate(wideNow.value ? BAND_B[i] - [BAND_L
 const borderTail = [BAND_L, BAND_R].map(x => wobbly(segment(x, H, x, VH, 2), 1.6, rand))
 const nameShift = (i: number) => translate(wideNow.value ? [-40, 0, 40][i] : 0, 0)
 
+const TAG_LINE = 24
 const tags = [
-  { at: [130, 250] as Point, lines: ['③ 同時に開ける', 'PRは2本まで'], w: 128 },
-  { at: [560, 345] as Point, lines: ['⑥ 14日で催促・28日でクローズ'], w: 246 },
-  { at: [666, 472] as Point, lines: ['④ 量の調整は手作業'], w: 170 },
-].map(t => ({ ...t, h: t.lines.length * 22 + 12, d: roundedBox(t.at, t.w, t.lines.length * 22 + 12) }))
+  { at: [130, 250] as Point, lines: ['③ 同時に開ける', 'PRは2本まで'], w: 152 },
+  { at: [575, 348] as Point, lines: ['⑥ 14日で催促・28日でクローズ'], w: 284 },
+  { at: [650, 474] as Point, lines: ['④ 量の調整は手作業'], w: 192 },
+].map(t => ({ ...t, d: roundedBox(t.at, t.w, t.lines.length * TAG_LINE + 12) }))
 const legend = [roundedBox([800, 424], 34, 18), roundedBox([800, 448], 34, 18)]
 </script>
 
@@ -372,7 +373,7 @@ const legend = [roundedBox([800, 424], 34, 18), roundedBox([800, 448], 34, 18)]
     <template v-if="isSystem">
       <g v-for="(t, i) in tags" :key="i" :class="['tag', 'fade', { hide: L < SYS_STAGES }]">
         <path :d="t.d" />
-        <text v-for="(ln, k) in t.lines" :key="k" :x="t.at[0]" :y="t.at[1] + 5.5 + (k - (t.lines.length - 1) / 2) * 22" class="tag-text">{{ ln }}</text>
+        <text v-for="(ln, k) in t.lines" :key="k" :x="t.at[0]" :y="t.at[1] + 6.5 + (k - (t.lines.length - 1) / 2) * TAG_LINE" class="tag-text">{{ ln }}</text>
       </g>
       <g :class="['legend', 'fade', { hide: L < 1 }]">
         <path :d="legend[0]" class="legend-auto" />
@@ -616,11 +617,11 @@ path {
 }
 
 .caption {
-  font-size: 14px;
+  font-size: 16px;
   text-anchor: middle;
   fill: var(--yano-accent);
   stroke: var(--yano-accent);
-  stroke-width: 0.4;
+  stroke-width: 0.5;
 }
 
 .problem.rule .mark {
@@ -642,11 +643,11 @@ path {
 }
 
 .tag-text {
-  font-size: 15px;
+  font-size: 18px;
   text-anchor: middle;
   fill: var(--yano-muted);
   stroke: var(--yano-muted);
-  stroke-width: 0.45;
+  stroke-width: 0.55;
 }
 
 .legend-auto {
