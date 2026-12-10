@@ -301,7 +301,7 @@ clicks: 6
 <div class="mt-12 grid grid-cols-[1.4fr_1fr] gap-8" lang="ja">
 
 <div class="summary done">
-  <div class="summary-title">システム化できたこと</div>
+  <div class="summary-title">自動化できた</div>
   <div>/claimで宣言すると、botがIssueにアサイン</div>
   <div>事前チェック(PR_Evidence): 確認方法・画像・担当Issue</div>
   <div>CIは、PRでは一部だけ・全部は週1回</div>
@@ -310,7 +310,7 @@ clicks: 6
 </div>
 
 <div class="summary todo">
-  <div class="summary-title">まだシステム化できていないこと</div>
+  <div class="summary-title">まだできてない</div>
   <div class="cause"><span class="cause-num">3</span><span>1人が同時に開けるPRの数の制限</span></div>
   <div class="cause"><span class="cause-num">4</span><span>一度に回すCIジョブの量の調整</span></div>
   <div class="cause"><span class="cause-num">6</span><span>更新が止まったPRの催促とクローズ</span></div>
@@ -398,7 +398,7 @@ clicks: 6
 </style>
 
 <!--
-45秒。最後に、できたことと、できてないこと。ルールを書くだけでは詰まりは減らなかった。システム化できたのは5つ。/claimでの担当決め、PR_Evidenceの事前チェック、PRでは一部だけ・全部は週1回に分けたCI、AIレビュー、マージ後のドキュメント自動更新。まだシステム化できていないのは、4・5枚目の③④⑥。1人が同時に開けるPRの数、一度に回すCIの量、止まったPRの催促とクローズは、まだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。
+45秒。最後に、できたことと、できてないこと。ルールを書くだけでは詰まりは減らなかった。自動化できたのは5つ。/claimでの担当決め、PR_Evidenceの事前チェック、PRでは一部だけ・全部は週1回に分けたCI、AIレビュー、マージ後のドキュメント自動更新。まだできてないのは、4・5枚目の③④⑥。1人が同時に開けるPRの数、一度に回すCIの量、止まったPRの催促とクローズは、まだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。
 -->
 
 ---
