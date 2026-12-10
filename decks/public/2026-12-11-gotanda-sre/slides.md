@@ -257,7 +257,7 @@ const stats = Object.values(found)[0]
 clicks: 7
 ---
 
-## 今のフローと、渋滞の原因
+## もともとのフローと渋滞の原因
 
 <ContribRing :stage="$clicks" class="mt-4" />
 
