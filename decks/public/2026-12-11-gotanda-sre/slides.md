@@ -298,20 +298,22 @@ clicks: 6
 
 ## PRの詰まりは、ルールを書くだけでなく<br>システム化すると減らせる
 
-<div class="mt-8 grid grid-cols-2 gap-8" lang="ja">
+<div class="mt-8 grid grid-cols-[1.4fr_1fr] gap-8" lang="ja">
 
 <div class="summary done">
   <div class="summary-title">システム化できたこと</div>
-  <div>着手前の担当決め(/claim)</div>
-  <div>事前チェックと、落ちた理由の通知(PR_Evidence)</div>
-  <div>AIによるレビューと、マージ後のサンプル集の更新</div>
+  <div>/claimで宣言すると、botがIssueにアサイン</div>
+  <div>事前チェック(PR_Evidence): 確認方法・画像・担当Issue</div>
+  <div>CIは、PRでは一部だけ・全部は週1回</div>
+  <div>AIレビュー(<span class="num">30分</span>ごとに巡回)</div>
+  <div>マージ後のドキュメント自動更新</div>
 </div>
 
 <div class="summary todo">
   <div class="summary-title">まだシステム化できていないこと</div>
-  <div><span class="num">1人</span>が同時に開けるPRの数の制限</div>
-  <div>更新が止まったPRの催促とクローズ</div>
-  <div>一度に回すCIジョブの量の調整</div>
+  <div class="cause"><span class="cause-num">3</span><span><span class="num">1人</span>が同時に開けるPRの数の制限</span></div>
+  <div class="cause"><span class="cause-num">4</span><span>一度に回すCIジョブの量の調整</span></div>
+  <div class="cause"><span class="cause-num">6</span><span>更新が止まったPRの催促とクローズ</span></div>
 </div>
 
 </div>
@@ -346,12 +348,33 @@ clicks: 6
 
 .summary-title {
   font-size: 1.15rem;
-  font-weight: 900;
+  /* Yomogi は 400 のみ。太字にすると疑似太字で別の書体に見える */
+  font-weight: 400;
+  -webkit-text-stroke: 0.03em currentColor;
   color: var(--yano-accent);
 }
 
 .summary.todo .summary-title {
   color: var(--yano-muted);
+}
+
+.cause {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.cause-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4em;
+  height: 1.4em;
+  border: 2px solid var(--yano-emphasis);
+  border-radius: 50%;
+  color: var(--yano-emphasis);
+  font-size: 0.85em;
+  line-height: 1;
 }
 
 /* 下中央のKeyMessageと横に並ぶよう、右下の角に置く */
@@ -363,7 +386,8 @@ clicks: 6
   justify-items: center;
   gap: 0.25rem;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 400;
+  -webkit-text-stroke: 0.03em currentColor;
   color: var(--yano-muted);
 }
 
@@ -374,7 +398,7 @@ clicks: 6
 </style>
 
 <!--
-45秒。まとめ。ルールを書くだけでは詰まりは減らなかった。PRの前・最中・後の3か所はシステム化できた。PRの本数、止まったPRの扱い、CIの量はまだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。
+45秒。まとめ。ルールを書くだけでは詰まりは減らなかった。システム化できたのは5つ。/claimでの担当決め、PR_Evidenceの事前チェック、PRでは一部だけ・全部は週1回に分けたCI、AIレビュー、マージ後のドキュメント自動更新。まだシステム化できていないのは、4・5枚目の③④⑥。1人が同時に開けるPRの数、一度に回すCIの量、止まったPRの催促とクローズは、まだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。
 -->
 
 ---
