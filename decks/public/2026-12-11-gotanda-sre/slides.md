@@ -145,7 +145,7 @@ layout: none
 
 <div class="mt-1 text-lg thick text-gray-500 dark:text-gray-400">AutonomousVehicleControlBeginnersGuide — 自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
 
-<div class="mt-4 flex gap-6">
+<div class="mt-10 flex justify-center gap-6">
   <img src="./images/dwa.gif" class="shot" alt="障害物をよけて進むシミュレーション" />
   <img src="./images/webbook.png" class="shot" alt="ウェブブックのトップページ" />
 </div>
@@ -154,7 +154,7 @@ layout: none
 
 <style>
 .shot {
-  height: 14rem;
+  height: 18rem;
   padding: 0.25rem;
   background: white;
   border: 1px solid color-mix(in srgb, var(--yano-muted) 40%, transparent);
