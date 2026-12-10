@@ -141,9 +141,9 @@ layout: none
 
 ---
 
-## AutonomousVehicleControlBeginnersGuide
+## OSSメンテナとしての喜びとつらみ
 
-<div class="mt-1 text-lg thick text-gray-500 dark:text-gray-400">自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
+<div class="mt-1 text-lg thick text-gray-500 dark:text-gray-400">AutonomousVehicleControlBeginnersGuide — 自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
 
 <div class="mt-5 grid grid-cols-[21rem_minmax(0,1fr)] gap-10 items-center">
 
@@ -156,13 +156,13 @@ layout: none
     <div><span class="stat-label">コントリビューター</span><span class="num">57人</span></div>
   </div>
   <div class="mt-1 text-xs text-gray-400">2026年12月10日時点、botを除く</div>
-  <div class="mt-5 text-xl thick">毎日のようにコントリビューションが届く</div>
-  <div v-click="1" class="mt-4 text-xl thick text-[var(--yano-muted)]">ありがたい。でも、ある問題が起き始めた</div>
+  <div class="mt-5 text-xl thick">毎日のようにIssueやPRが届く</div>
+  <div v-click="1" class="mt-4 text-xl thick text-[var(--yano-muted)]">捌くのはメンテナの自分1人</div>
 </div>
 
 </div>
 
-<KeyMessage v-click="2">コントリビューションを捌ききれず、詰まりが起きる</KeyMessage>
+<KeyMessage v-click="2">捌ききれない分が、渋滞になる</KeyMessage>
 
 <style>
 .sim {
@@ -202,9 +202,9 @@ layout: none
 </style>
 
 <!--
-30秒。作っているのはこの入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション。スターは約2,000、コントリビューターは57人で、毎日のように何か届く
-→ (クリック)ありがたい。でも問題が起き始めた
-→ (クリック)捌ききれずに詰まる
+30秒。メンテナをしている自動運転の入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション。スターは約2,000、コントリビューターは57人。毎日のようにIssueやPRが届くのは嬉しい
+→ (クリック)でも、捌くのはメンテナの自分1人
+→ (クリック)捌ききれない分が、渋滞になる
 -->
 
 ---
