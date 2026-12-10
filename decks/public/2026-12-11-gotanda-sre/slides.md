@@ -145,11 +145,12 @@ layout: none
 
 <div class="mt-1 text-lg thick text-gray-500 dark:text-gray-400">AutonomousVehicleControlBeginnersGuide — 自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
 
-<div class="mt-7 flex justify-center gap-6">
+<div class="pair mt-7 flex justify-center gap-8">
   <figure class="flex flex-col items-center">
     <figcaption class="caption thick">サンプルシミュレーション</figcaption>
     <img src="./images/dwa.gif" class="shot" alt="障害物をよけて進むシミュレーション" />
   </figure>
+  <div class="plus thick">+</div>
   <figure class="flex flex-col items-center">
     <figcaption class="caption thick">理論や実装を解説するウェブ書籍</figcaption>
     <img src="./images/webbook.png" class="shot" alt="ウェブブックのトップページ" />
@@ -160,15 +161,31 @@ layout: none
 
 <style>
 .caption {
-  margin-bottom: 0.5rem;
+  /* 見出しが画像より広いぶんを負の margin で相殺し、figure の幅を画像に近づける */
+  margin: 0 -1rem 0.5rem;
   font-size: 1.45rem;
   white-space: nowrap;
   text-align: center;
   color: var(--yano-accent);
 }
 
+.pair {
+  --shot-h: 16.5rem;
+}
+
+.plus {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  height: var(--shot-h);
+  /* 字形が行の中で下寄りに出るぶん、上へ寄せる */
+  padding-bottom: 0.6rem;
+  font-size: 3rem;
+  color: var(--yano-accent);
+}
+
 .shot {
-  height: 16.5rem;
+  height: var(--shot-h);
   padding: 0.25rem;
   background: white;
   border: 1px solid color-mix(in srgb, var(--yano-muted) 40%, transparent);
