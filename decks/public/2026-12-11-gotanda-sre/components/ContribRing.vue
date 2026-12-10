@@ -1,8 +1,16 @@
 <script setup lang="ts">
+import type { Component } from 'vue'
 import { mulberry32, type Point, segment, wobbly } from '../lib/hand'
 import markBlack from '../images/github-invertocat-black.svg'
 import markWhite from '../images/github-invertocat-white.svg'
 import avatar from '../images/icon.jpeg'
+import PhBookOpenText from '~icons/ph/book-open-text'
+import PhChats from '~icons/ph/chats'
+import PhCopy from '~icons/ph/copy'
+import PhEyeSlash from '~icons/ph/eye-slash'
+import PhGhost from '~icons/ph/ghost'
+import PhStack from '~icons/ph/stack'
+import PhTrafficCone from '~icons/ph/traffic-cone'
 
 const props = withDefaults(defineProps<{ stage?: number }>(), { stage: 0 })
 
@@ -136,17 +144,18 @@ const ICON = 24
 const iconX = (r: typeof regions[number]) => r.x + r.w / 2 - r.labelW / 2 - ICON - 6
 
 const corner = ([x, y]: Point, sx: number, sy: number): Point => [x + sx * BOX_W / 2, y + sy * BOX_H / 2]
-const problems: { at: Point, lines: string[], c: Point, side: Side, base: number }[] = [
-  { at: onRing(-122), lines: ['1つのIssueに複数のPRが来る'], c: [500, 180], side: 'left', base: 172 },
-  { at: corner(claim, 1, 1), lines: ['着手を宣言せずにPRが来る'], c: [480, 190], side: 'left', base: 188 },
-  { at: corner(send, 1, -1), lines: ['1人が何本もPRを抱える'], c: [480, 280], side: 'left', base: 290 },
-  { at: corner(ci, 1, -1), lines: ['PRが重なりCIがパンクして進まない'], c: [500, 272], side: 'bottom', base: 640 },
-  { at: requestPts[9], lines: ['テストの程度が分からず', '確認を聞き返す往復'], c: [470, 252], side: 'bottom', base: 470 },
-  { at: requestPts[18], lines: ['修正依頼してから音信不通のPR'], c: [500, 280], side: 'bottom', base: 386 },
-  { at: corner(merge, -1, 1), lines: ['ドキュメント修正が忘れられがち'], c: [500, 200], side: 'right', base: 192 },
+const problems: { at: Point, lines: string[], c: Point, side: Side, base: number, icon: Component, iconAt: Point }[] = [
+  { at: onRing(-122), lines: ['1つのIssueに複数のPRが来る'], c: [500, 180], side: 'left', base: 172, icon: PhCopy, iconAt: [640, 214] },
+  { at: corner(claim, 1, 1), lines: ['着手を宣言せずにPRが来る'], c: [480, 190], side: 'left', base: 188, icon: PhEyeSlash, iconAt: [612, 220] },
+  { at: corner(send, 1, -1), lines: ['1人が何本もPRを抱える'], c: [480, 280], side: 'left', base: 290, icon: PhStack, iconAt: [606, 250] },
+  { at: corner(ci, 1, -1), lines: ['PRが重なりCIがパンクして進まない'], c: [500, 272], side: 'bottom', base: 640, icon: PhTrafficCone, iconAt: [352, 236] },
+  { at: requestPts[9], lines: ['テストの程度が分からず', '確認を聞き返す往復'], c: [470, 252], side: 'bottom', base: 470, icon: PhChats, iconAt: [600, 212] },
+  { at: requestPts[18], lines: ['修正依頼してから音信不通のPR'], c: [500, 280], side: 'bottom', base: 386, icon: PhGhost, iconAt: [640, 240] },
+  { at: corner(merge, -1, 1), lines: ['ドキュメント修正が忘れられがち'], c: [500, 200], side: 'right', base: 192, icon: PhBookOpenText, iconAt: [352, 168] },
 ]
 const MARK_R = 13
 const LINE = 26
+const P_ICON = 44
 const textW = (t: string) => [...t].reduce((w, ch) => w + (ch.charCodeAt(0) < 128 ? 11 : 20), 0)
 
 function bubble({ at, lines, c, side, base }: typeof problems[number]) {
@@ -209,6 +218,8 @@ const bubbles = problems.map(bubble)
     <g v-for="(m, i) in marks" v-show="i === props.stage - 1" :key="'b' + m.num" class="bubble">
       <path :d="bubbles[i][0]" class="bubble-bg" />
       <path :d="bubbles[i][1]" class="retrace" />
+      <circle :cx="m.iconAt[0]" :cy="m.iconAt[1]" :r="P_ICON / 2 + 2" class="icon-bg" />
+      <component :is="m.icon" :x="m.iconAt[0] - P_ICON / 2" :y="m.iconAt[1] - P_ICON / 2" :width="P_ICON" :height="P_ICON" class="problem-icon" />
       <text v-for="(ln, k) in m.lines" :key="k" :x="m.c[0]" :y="m.c[1] + 7 + (k - (m.lines.length - 1) / 2) * LINE" class="bubble-text">{{ ln }}</text>
     </g>
   </svg>
@@ -354,6 +365,14 @@ path {
 
 .bubble .bubble-bg {
   fill: var(--slidev-theme-background, white);
+}
+
+.icon-bg {
+  fill: var(--slidev-theme-background, white);
+}
+
+.problem-icon {
+  color: var(--yano-emphasis);
 }
 
 .bubble-text {
