@@ -305,13 +305,13 @@ clicks: 6
   <div>/claimで宣言すると、botがIssueにアサイン</div>
   <div>事前チェック(PR_Evidence): 確認方法・画像・担当Issue</div>
   <div>CIは、PRでは一部だけ・全部は週1回</div>
-  <div>AIレビュー(<span class="num">30分</span>ごとに巡回)</div>
+  <div>AIレビュー(30分ごとに巡回)</div>
   <div>マージ後のドキュメント自動更新</div>
 </div>
 
 <div class="summary todo">
   <div class="summary-title">まだシステム化できていないこと</div>
-  <div class="cause"><span class="cause-num">3</span><span><span class="num">1人</span>が同時に開けるPRの数の制限</span></div>
+  <div class="cause"><span class="cause-num">3</span><span>1人が同時に開けるPRの数の制限</span></div>
   <div class="cause"><span class="cause-num">4</span><span>一度に回すCIジョブの量の調整</span></div>
   <div class="cause"><span class="cause-num">6</span><span>更新が止まったPRの催促とクローズ</span></div>
 </div>
