@@ -2,26 +2,27 @@
 import { mulberry32, type Point, segment, wobbly } from '../lib/hand'
 
 const W = 1000
-const H = 420
+const H = 440
 const CX = 500
-const CY = 212
+const CY = 228
 const RX = 365
 const RY = 172
 const BOX_W = 128
 const BOX_H = 42
 const GAP = 8
+const BAND_L = 320
+const BAND_R = 680
 
 type Owner = 'contributor' | 'github' | 'maintainer'
 const stages: { label: string, deg: number, owner: Owner }[] = [
-  { label: 'Issueを立てる', deg: -52, owner: 'maintainer' },
-  { label: 'Issue', deg: -90, owner: 'github' },
-  { label: '担当を名乗る', deg: -142, owner: 'contributor' },
-  { label: 'PRを出す', deg: 165, owner: 'contributor' },
-  { label: 'PR', deg: 125, owner: 'github' },
-  { label: 'CI', deg: 90, owner: 'github' },
-  { label: 'レビュー', deg: 52, owner: 'maintainer' },
-  { label: 'マージ', deg: 17, owner: 'maintainer' },
-  { label: '公開', deg: -17, owner: 'github' },
+  { label: '公開', deg: -74, owner: 'github' },
+  { label: 'Issue', deg: -106, owner: 'github' },
+  { label: '担当を名乗る', deg: -145, owner: 'contributor' },
+  { label: 'PRを出す', deg: 145, owner: 'contributor' },
+  { label: 'PR', deg: 106, owner: 'github' },
+  { label: 'CI', deg: 74, owner: 'github' },
+  { label: 'レビュー', deg: 35, owner: 'maintainer' },
+  { label: 'マージ', deg: -35, owner: 'maintainer' },
 ]
 
 const rad = (deg: number) => (deg * Math.PI) / 180
@@ -73,50 +74,64 @@ function stroke(points: Point[]) {
   return [wobbly(points, 1.2, rand), wobbly(points, 1.6, rand)]
 }
 
+function curve(s: Point, c: Point, e: Point, n = 24): Point[] {
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const t = i / n
+    return [
+      (1 - t) ** 2 * s[0] + 2 * (1 - t) * t * c[0] + t ** 2 * e[0],
+      (1 - t) ** 2 * s[1] + 2 * (1 - t) * t * c[1] + t ** 2 * e[1],
+    ]
+  })
+}
+
 const boxes = stages.map(s => ({ ...s, at: onRing(s.deg), d: [roundedBox(onRing(s.deg)), roundedBox(onRing(s.deg))] }))
 const arrows = stages.map((_, i) => {
   const pts = arcOutsideBoxes(i, (i + 1) % stages.length)
-  return { d: stroke(pts), head: openArrowHead(pts), next: i === stages.length - 1 }
+  return { d: stroke(pts), head: openArrowHead(pts) }
 })
 
-const review = onRing(52)
-const ci = onRing(90)
-const nextAt = onRing(-34)
-const reworkPts: Point[] = Array.from({ length: 25 }, (_, i) => {
-  const t = i / 24
-  const c: Point = [650, 262]
-  const s: Point = [review[0] - 40, review[1] - BOX_H / 2 - 4]
-  const e: Point = [ci[0] + 20, ci[1] - BOX_H / 2 - 6]
-  return [
-    (1 - t) ** 2 * s[0] + 2 * (1 - t) * t * c[0] + t ** 2 * e[0],
-    (1 - t) ** 2 * s[1] + 2 * (1 - t) * t * c[1] + t ** 2 * e[1],
-  ]
-})
+const review = onRing(35)
+const ci = onRing(74)
+const issue = onRing(-106)
+const reworkPts = curve([review[0] - BOX_W / 2 - 6, review[1] - 4], [660, 300], [ci[0] + 10, ci[1] - BOX_H / 2 - 6])
 const rework = { d: stroke(reworkPts), head: openArrowHead(reworkPts) }
-const hub = Array.from({ length: 37 }, (_, i): Point => [CX + 95 * Math.cos(rad(i * 10)), CY + 48 * Math.sin(rad(i * 10))])
-const hubD = wobbly(hub, 1.4, rand)
+
+const openPts = curve([735, 205], [560, 190], [issue[0] + 40, issue[1] + BOX_H / 2 + 6])
+const openIssue = { d: stroke(openPts), head: openArrowHead(openPts) }
+
+const regions = [
+  { owner: 'contributor', x: 0, w: BAND_L, label: 'コントリビューター' },
+  { owner: 'github', x: BAND_L, w: BAND_R - BAND_L, label: 'GitHub' },
+  { owner: 'maintainer', x: BAND_R, w: W - BAND_R, label: 'メンテナ' },
+]
+const borders = [BAND_L, BAND_R].map(x => wobbly(segment(x, 0, x, H, 20), 1.6, rand))
 </script>
 
 <template>
-  <svg class="contrib-ring" :viewBox="`0 0 ${W} ${H}`" role="img" aria-label="GitHubを中心に、Issueから公開までが一周する輪。左半分がコントリビューター、右半分がメンテナの段階">
-    <path :d="hubD" class="hub" />
-    <text :x="CX" :y="CY + 9" class="hub-name">GitHub</text>
-    <text x="10" y="40" class="side-name">コントリビューター</text>
-    <text :x="W - 10" y="40" class="side-name end">メンテナ</text>
+  <svg class="contrib-ring" :viewBox="`0 0 ${W} ${H}`" role="img" aria-label="中央の帯がGitHub、左がコントリビューター、右がメンテナ。Issueから公開までが一周する輪">
+    <rect v-for="r in regions" :key="r.owner" :x="r.x" y="0" :width="r.w" :height="H" :class="['region', r.owner]" />
+    <path v-for="(d, i) in borders" :key="i" :d="d" class="border" />
+    <text v-for="r in regions" :key="r.label" :x="r.x + r.w / 2" y="24" class="region-name">{{ r.label }}</text>
 
-    <g v-for="(a, i) in arrows" :key="i" :class="['arrow', { next: a.next }]">
+    <g v-for="(a, i) in arrows" :key="i" class="arrow">
       <path :d="a.d[0]" />
       <path :d="a.d[1]" class="retrace" />
       <path :d="a.head" />
     </g>
-    <text :x="nextAt[0] + 22" :y="nextAt[1] - 4" class="next-label">次のIssueへ</text>
+
+    <g class="arrow">
+      <path :d="openIssue.d[0]" />
+      <path :d="openIssue.d[1]" class="retrace" />
+      <path :d="openIssue.head" />
+    </g>
+    <text x="745" y="228" class="open-label">Issueを立てる</text>
 
     <g class="arrow rework">
       <path :d="rework.d[0]" />
       <path :d="rework.d[1]" class="retrace" />
       <path :d="rework.head" />
     </g>
-    <text x="650" y="282" class="rework-label">修正して再びCIへ</text>
+    <text x="590" y="312" class="rework-label">修正して再びCIへ</text>
 
     <g v-for="b in boxes" :key="b.label" :class="['box', b.owner]">
       <path :d="b.d[0]" class="box-bg" />
@@ -142,29 +157,31 @@ path {
   opacity: 0.45;
 }
 
-.hub {
+.region.contributor {
+  fill: color-mix(in srgb, var(--yano-accent) 5%, transparent);
+}
+
+.region.github {
+  fill: color-mix(in srgb, var(--yano-muted) 9%, transparent);
+}
+
+.region.maintainer {
+  fill: color-mix(in srgb, var(--yano-term-green) 6%, transparent);
+}
+
+.border {
   stroke: var(--yano-muted);
   stroke-width: 1.6;
-  stroke-dasharray: 7 6;
+  stroke-dasharray: 8 7;
 }
 
-.hub-name {
-  font-size: 26px;
-  text-anchor: middle;
-  fill: var(--yano-muted);
-  stroke: var(--yano-muted);
-  stroke-width: 0.6;
-}
 
-.side-name {
+.region-name {
   font-size: 20px;
+  text-anchor: middle;
   fill: var(--yano-accent);
   stroke: var(--yano-accent);
   stroke-width: 0.5;
-}
-
-.side-name.end {
-  text-anchor: end;
 }
 
 .box path {
@@ -195,11 +212,8 @@ path {
   stroke-width: 2;
 }
 
-.arrow.next path {
-  stroke-dasharray: 3 5;
-}
 
-.next-label {
+.open-label {
   font-size: 15px;
   fill: var(--yano-muted);
 }
