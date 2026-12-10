@@ -140,16 +140,16 @@ layout: none
 -->
 
 ---
-clicks: 2
+clicks: 4
 ---
+
+<div v-if="$clicks < 2">
 
 ## OSSメンテナとしての喜びとつらみ
 
 <div class="mt-1 text-lg thick text-gray-500 dark:text-gray-400">AutonomousVehicleControlBeginnersGuide — 自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
 
-<v-switch>
-<template #0>
-<div class="pair mt-7 flex justify-center gap-8">
+<div v-if="$clicks < 1" class="pair mt-7 flex justify-center gap-8">
   <figure class="flex flex-col items-center">
     <figcaption class="caption thick">サンプルシミュレーション</figcaption>
     <img src="./images/dwa.gif" class="shot" alt="障害物をよけて進むシミュレーション" />
@@ -160,18 +160,22 @@ clicks: 2
     <img src="./images/webbook.png" class="shot" alt="ウェブブックのトップページ" />
   </figure>
 </div>
-</template>
-<template #1-3>
-<div v-if="stats" class="mt-7 mx-auto max-w-[44.5rem] grid grid-cols-3 gap-10">
+<div v-else-if="stats" class="mt-7 mx-auto max-w-[44.5rem] grid grid-cols-3 gap-10">
   <HandLineChart title="スター" :months="stats.months" :values="stats.stars" :seed="11" />
   <HandLineChart title="フォーク" :months="stats.months" :values="stats.forks" :seed="23" />
   <HandLineChart title="コントリビューター" :months="stats.months" :values="stats.contributors" unit="人" :seed="37" />
 </div>
 <div v-else class="mt-7 text-center text-[var(--yano-muted)]">data/repo_stats.json がありません(scripts/fetch_repo_stats.py で作る)</div>
-</template>
-</v-switch>
 
-<KeyMessage v-click="2">捌ききれない分が、渋滞になる</KeyMessage>
+</div>
+
+<div v-else class="turn">
+  <div class="thick">コントリビューションが届くのが毎日の楽しみに！しかし、、、</div>
+  <div v-click="3" class="arrow thick">↓</div>
+  <div v-click="3" class="thick">いっぱい来すぎて一人で処理しきれない💦</div>
+  <div v-click="4" class="arrow thick">↓</div>
+  <div v-click="4" class="conclusion">コントリビューションの渋滞が起き始めた</div>
+</div>
 
 <script setup>
 // JSON は登壇前にスクリプトで作り直すもので、無い間もビルドを止めないよう glob で読む
@@ -212,6 +216,28 @@ const stats = Object.values(found)[0]
   border-radius: 0.375rem;
 }
 
+.turn {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  font-size: 1.7rem;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.turn .arrow {
+  font-size: 1.8rem;
+  color: var(--yano-muted);
+}
+
+.turn .conclusion {
+  font-size: 2.6rem;
+  color: var(--yano-emphasis);
+  -webkit-text-stroke: 0.05em currentColor;
+}
+
 /* 2枚目の項目名と同じく、疑似太字を避けて縁取りで太く見せる */
 .thick {
   font-weight: 400;
@@ -221,8 +247,10 @@ const stats = Object.values(found)[0]
 
 <!--
 30秒。メンテナをしている自動運転の入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション、右はウェブブックのトップページ
-→ (クリック)スター、フォーク、コントリビューターの推移。スターは1,980、フォークは369、コントリビューターは58人(2026年12月10日時点。コントリビューターはmainにコミットがあるGitHubアカウント数、botを除く)。毎日のようにIssueやPRが届くのは嬉しい。でも、捌くのはメンテナの自分1人
-→ (クリック)捌ききれない分が、渋滞になる
+→ (クリック)スター、フォーク、コントリビューターの推移。スターは1,980、フォークは369、コントリビューターは58人(2026年12月10日時点。コントリビューターはmainにコミットがあるGitHubアカウント数、botを除く)
+→ (クリック)コントリビューションが届くのが毎日の楽しみに。しかし、、、
+→ (クリック)いっぱい来すぎて、メンテナの自分一人では処理しきれない
+→ (クリック)コントリビューションの渋滞が起き始めた
 -->
 
 ---
