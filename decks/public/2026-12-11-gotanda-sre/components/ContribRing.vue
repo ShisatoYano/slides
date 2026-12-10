@@ -140,7 +140,7 @@ const problems: { at: Point, lines: string[], c: Point, side: Side, base: number
   { at: onRing(-122), lines: ['1つのIssueに複数のPRが来る'], c: [500, 180], side: 'left', base: 172 },
   { at: corner(claim, 1, 1), lines: ['着手を宣言せずにPRが来る'], c: [480, 190], side: 'left', base: 188 },
   { at: corner(send, 1, -1), lines: ['1人が何本もPRを抱える'], c: [480, 280], side: 'left', base: 290 },
-  { at: corner(ci, 1, -1), lines: ['PRが重なりCIが打ち切られ、', '失敗に見える'], c: [520, 262], side: 'bottom', base: 628 },
+  { at: corner(ci, 1, -1), lines: ['PRが重なりCIがパンクして進まない'], c: [500, 272], side: 'bottom', base: 640 },
   { at: requestPts[9], lines: ['テストの程度が分からず', '確認を聞き返す往復'], c: [470, 252], side: 'bottom', base: 470 },
   { at: requestPts[18], lines: ['レビュー後に止まったままのPR'], c: [500, 280], side: 'bottom', base: 386 },
   { at: corner(merge, -1, 1), lines: ['サンプル集への追加が手作業'], c: [510, 200], side: 'right', base: 192 },
