@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { mulberry32, type Point, wobbly, wobblyLine } from '../lib/hand'
 
 const props = withDefaults(defineProps<{
   title: string
@@ -17,39 +18,13 @@ const right = 286
 const top = 16
 const bottom = 328
 
-// 毎回同じ揺れにするため、Math.random ではなくシード付きの乱数を使う
-function mulberry32(a: number) {
-  return () => {
-    a = (a + 0x6D2B79F5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-function wobbly(points: [number, number][], amp: number, rand: () => number) {
-  const j = () => (rand() - 0.5) * 2 * amp
-  return points
-    .map(([x, y], i) => `${i ? 'L' : 'M'}${(x + j()).toFixed(1)},${(y + j()).toFixed(1)}`)
-    .join(' ')
-}
-
-function wobblyLine(x1: number, y1: number, x2: number, y2: number, rand: () => number) {
-  const n = 12
-  const pts: [number, number][] = Array.from({ length: n + 1 }, (_, i) => [
-    x1 + ((x2 - x1) * i) / n,
-    y1 + ((y2 - y1) * i) / n,
-  ])
-  return wobbly(pts, 0.9, rand)
-}
-
 const chart = computed(() => {
   const rand = mulberry32(props.seed)
   const n = props.values.length
   const max = Math.max(...props.values, 1)
   const x = (i: number) => left + ((right - left) * i) / Math.max(n - 1, 1)
   const y = (v: number) => bottom - ((bottom - top) * v) / max
-  const pts: [number, number][] = props.values.map((v, i) => [x(i), y(v)])
+  const pts: Point[] = props.values.map((v, i) => [x(i), y(v)])
   const years = props.months
     .map((m, i) => ({ m, i }))
     .filter(({ m }) => m.endsWith('-01'))
