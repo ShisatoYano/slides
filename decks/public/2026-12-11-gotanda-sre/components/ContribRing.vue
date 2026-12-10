@@ -143,7 +143,7 @@ const problems: { at: Point, lines: string[], c: Point, side: Side, base: number
   { at: corner(ci, 1, -1), lines: ['PRが重なりCIがパンクして進まない'], c: [500, 272], side: 'bottom', base: 640 },
   { at: requestPts[9], lines: ['テストの程度が分からず', '確認を聞き返す往復'], c: [470, 252], side: 'bottom', base: 470 },
   { at: requestPts[18], lines: ['修正依頼してから音信不通のPR'], c: [500, 280], side: 'bottom', base: 386 },
-  { at: corner(merge, -1, 1), lines: ['サンプル集への追加が手作業'], c: [510, 200], side: 'right', base: 192 },
+  { at: corner(merge, -1, 1), lines: ['ドキュメント修正が忘れられがち'], c: [500, 200], side: 'right', base: 192 },
 ]
 const MARK_R = 13
 const LINE = 26
