@@ -296,9 +296,9 @@ clicks: 6
 
 ---
 
-## PRの詰まりは、ルールを書くだけでなく<br>システム化すると減らせる
+## できたこと、できてないこと
 
-<div class="mt-8 grid grid-cols-[1.4fr_1fr] gap-8" lang="ja">
+<div class="mt-12 grid grid-cols-[1.4fr_1fr] gap-8" lang="ja">
 
 <div class="summary done">
   <div class="summary-title">システム化できたこと</div>
@@ -329,8 +329,8 @@ clicks: 6
 .summary {
   display: grid;
   align-content: start;
-  gap: 0.6rem;
-  padding: 1rem 1.2rem;
+  gap: 1rem;
+  padding: 1.4rem 1.2rem;
   border-radius: 0.5rem;
   font-size: 1rem;
   line-height: 1.45;
@@ -398,7 +398,7 @@ clicks: 6
 </style>
 
 <!--
-45秒。まとめ。ルールを書くだけでは詰まりは減らなかった。システム化できたのは5つ。/claimでの担当決め、PR_Evidenceの事前チェック、PRでは一部だけ・全部は週1回に分けたCI、AIレビュー、マージ後のドキュメント自動更新。まだシステム化できていないのは、4・5枚目の③④⑥。1人が同時に開けるPRの数、一度に回すCIの量、止まったPRの催促とクローズは、まだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。
+45秒。最後に、できたことと、できてないこと。ルールを書くだけでは詰まりは減らなかった。システム化できたのは5つ。/claimでの担当決め、PR_Evidenceの事前チェック、PRでは一部だけ・全部は週1回に分けたCI、AIレビュー、マージ後のドキュメント自動更新。まだシステム化できていないのは、4・5枚目の③④⑥。1人が同時に開けるPRの数、一度に回すCIの量、止まったPRの催促とクローズは、まだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。
 -->
 
 ---
