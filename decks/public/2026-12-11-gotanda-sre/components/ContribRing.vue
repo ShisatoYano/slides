@@ -4,6 +4,8 @@ import markBlack from '../images/github-invertocat-black.svg'
 import markWhite from '../images/github-invertocat-white.svg'
 import avatar from '../images/icon.jpeg'
 
+const props = withDefaults(defineProps<{ stage?: number }>(), { stage: 0 })
+
 const W = 1000
 const H = 460
 const CX = 500
@@ -103,12 +105,13 @@ function link(pts: Point[], label: string, at: Point, kind = '') {
   return { d: stroke(pts), head: openArrowHead(pts), label, at, kind }
 }
 
-const [release, issue, , , pr, , review] = stages.map(st => onRing(st.deg))
+const [release, issue, claim, send, pr, ci, review] = stages.map(st => onRing(st.deg))
 const [open, fix] = extras.map(e => e.at)
+const requestPts = curve([review[0] - BOX_W / 2 - 6, review[1] + 6], [330, 320], [fix[0] + 50, fix[1] - BOX_H / 2 - 6])
 const links = [
   link(curve([open[0] - BOX_W / 2 - 6, open[1] - 6], [560, 36], [issue[0] + 30, issue[1] - BOX_H / 2 - 6]), '', [0, 0]),
   link(curve([release[0] + BOX_W / 2 + 4, release[1] + 2], [720, 118], [open[0] - 10, open[1] + BOX_H / 2 + 6]), '次のIssueへ', [674, 142], 'next end'),
-  link(curve([review[0] - BOX_W / 2 - 6, review[1] + 6], [330, 320], [fix[0] + 50, fix[1] - BOX_H / 2 - 6]), '修正を依頼', [560, 326], 'rework'),
+  link(requestPts, '修正を依頼', [560, 326], 'rework'),
   link(curve([fix[0] + BOX_W / 2 + 6, fix[1] + 6], [292, fix[1] + 8], [pr[0] - BOX_W / 2 - 6, fix[1] + 6]), 'PRを更新', [276, 452], 'rework'),
 ]
 
@@ -120,6 +123,28 @@ const regions = [
 const borders = [BAND_L, BAND_R].map(x => wobbly(segment(x, 0, x, H, 20), 1.6, rand))
 const ICON = 24
 const iconX = (r: typeof regions[number]) => r.x + r.w / 2 - r.labelW / 2 - ICON - 6
+
+const corner = ([x, y]: Point, sx: number, sy: number): Point => [x + sx * BOX_W / 2, y + sy * BOX_H / 2]
+const problems: { at: Point, text: string }[] = [
+  { at: onRing(-122), text: '1つのIssueに複数のPRが来る' },
+  { at: corner(claim, 1, 1), text: '着手を宣言せずにPRが来る' },
+  { at: corner(send, 1, -1), text: '1人が何本もPRを抱える' },
+  { at: corner(ci, 1, -1), text: 'PRが重なりCIが打ち切られ、失敗に見える' },
+  { at: requestPts[9], text: 'テストの程度が分からず確認を聞き返す往復' },
+  { at: corner(fix, -1, -1), text: 'レビュー後に止まったままのPR' },
+  { at: onRing(-50), text: 'サンプル集への追加が手作業' },
+]
+const NUMS = '①②③④⑤⑥⑦'
+const MARK_R = 13
+const marks = problems.map((pb, i) => ({
+  ...pb,
+  num: String(i + 1),
+  line: NUMS[i] + ' ' + pb.text,
+  ring: wobbly(Array.from({ length: 19 }, (_, k): Point => [pb.at[0] + MARK_R * Math.cos(rad(k * 20)), pb.at[1] + MARK_R * Math.sin(rad(k * 20))]), 0.9, rand),
+}))
+const LIST_X = 340
+const LIST_Y = 174
+const LIST_STEP = 22
 </script>
 
 <template>
@@ -152,6 +177,12 @@ const iconX = (r: typeof regions[number]) => r.x + r.w / 2 - r.labelW / 2 - ICON
       <path :d="b.d[0]" class="box-bg" />
       <path :d="b.d[1]" class="retrace" />
       <text :x="b.at[0]" :y="b.at[1] + 6" class="box-label">{{ b.label }}</text>
+    </g>
+
+    <g v-for="(m, i) in marks" v-show="i < props.stage" :key="m.num" class="problem">
+      <path :d="m.ring" class="mark" />
+      <text :x="m.at[0]" :y="m.at[1] + 5.5" class="mark-num">{{ m.num }}</text>
+      <text :x="LIST_X" :y="LIST_Y + LIST_STEP * i" class="problem-text">{{ m.line }}</text>
     </g>
   </svg>
 </template>
@@ -274,5 +305,25 @@ path {
 }
 .arrow.end .link-label {
   text-anchor: end;
+}
+.problem .mark {
+  fill: var(--slidev-theme-background, white);
+  stroke: var(--yano-emphasis);
+  stroke-width: 2.2;
+}
+
+.mark-num {
+  font-size: 16px;
+  text-anchor: middle;
+  fill: var(--yano-emphasis);
+  stroke: var(--yano-emphasis);
+  stroke-width: 0.5;
+}
+
+.problem-text {
+  font-size: 15px;
+  fill: var(--yano-emphasis);
+  stroke: var(--yano-emphasis);
+  stroke-width: 0.5;
 }
 </style>
