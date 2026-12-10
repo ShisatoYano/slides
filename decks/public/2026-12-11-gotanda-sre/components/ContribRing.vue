@@ -319,8 +319,6 @@ const regionStyle = (i: number) => {
 const borderShift = (i: number) => translate(wideNow.value ? BAND_B[i] - [BAND_L, BAND_R][i] : 0, 0)
 const borderTail = [BAND_L, BAND_R].map(x => wobbly(segment(x, H, x, VH, 2), 1.6, rand))
 const nameShift = (i: number) => translate(wideNow.value ? [-40, 0, 40][i] : 0, 0)
-
-const legend = roundedBox([800, 448], 34, 18)
 </script>
 
 <template>
@@ -393,13 +391,6 @@ const legend = roundedBox([800, 448], 34, 18)
       <path :d="m.ring" class="mark" />
       <text :x="m.at[0]" :y="m.at[1] + 5.5" class="mark-num">{{ m.num }}</text>
     </g>
-
-    <template v-if="isSystem">
-      <g :class="['legend', 'fade', { hide: L < 1 }]">
-        <path :d="legend" class="legend-auto" />
-        <text x="826" y="454" class="legend-text">システム化済み</text>
-      </g>
-    </template>
 
     <template v-if="!isSystem">
       <g v-for="(m, i) in marks" v-show="i === props.stage - 1" :key="'b' + m.num" class="bubble">
@@ -663,18 +654,5 @@ path {
 .check-result {
   fill: var(--yano-accent);
   stroke: var(--yano-accent);
-}
-
-.legend-auto {
-  fill: color-mix(in srgb, var(--yano-accent-soft) 90%, transparent);
-  stroke: var(--yano-accent);
-  stroke-width: 3;
-}
-
-.legend-text {
-  font-size: 14px;
-  fill: currentColor;
-  stroke: currentColor;
-  stroke-width: 0.4;
 }
 </style>
