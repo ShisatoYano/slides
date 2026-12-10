@@ -2,9 +2,10 @@
 import { mulberry32, type Point, segment, wobbly } from '../lib/hand'
 import markBlack from '../images/github-invertocat-black.svg'
 import markWhite from '../images/github-invertocat-white.svg'
+import avatar from '../images/icon.jpeg'
 
 const W = 1000
-const H = 440
+const H = 460
 const CX = 500
 const CY = 250
 const RX = 365
@@ -27,8 +28,8 @@ const stages: { label: string, deg: number, owner: Owner }[] = [
   { label: 'マージ', deg: -35, owner: 'maintainer' },
 ]
 const extras: { label: string, at: Point, owner: Owner }[] = [
-  { label: 'Issueを立てる', at: [830, 62], owner: 'maintainer' },
-  { label: '修正する', at: [240, 250], owner: 'contributor' },
+  { label: 'Issueを立てる', at: [765, 66], owner: 'maintainer' },
+  { label: '修正する', at: [190, 414], owner: 'contributor' },
 ]
 
 const rad = (deg: number) => (deg * Math.PI) / 180
@@ -105,10 +106,10 @@ function link(pts: Point[], label: string, at: Point, kind = '') {
 const [release, issue, , , pr, , review] = stages.map(st => onRing(st.deg))
 const [open, fix] = extras.map(e => e.at)
 const links = [
-  link(curve([open[0] - BOX_W / 2 - 6, open[1] - 4], [560, 28], [issue[0] + 30, issue[1] - BOX_H / 2 - 6]), '', [0, 0]),
-  link(curve([release[0] + BOX_W / 2 + 4, release[1] - 4], [760, 108], [open[0] - 10, open[1] + BOX_H / 2 + 6]), '次のIssueへ', [722, 80], 'next'),
-  link(curve([review[0] - BOX_W / 2 - 6, review[1] - 4], [500, 300], [fix[0] + BOX_W / 2 + 6, fix[1] + 8]), '修正を依頼', [510, 288], 'rework'),
-  link(curve([fix[0] + 40, fix[1] + BOX_H / 2 + 6], [300, 340], [pr[0] - BOX_W / 2 + 6, pr[1] - BOX_H / 2 - 6]), 'PRを更新', [240, 300], 'rework'),
+  link(curve([open[0] - BOX_W / 2 - 6, open[1] - 6], [560, 36], [issue[0] + 30, issue[1] - BOX_H / 2 - 6]), '', [0, 0]),
+  link(curve([release[0] + BOX_W / 2 + 4, release[1] + 2], [720, 118], [open[0] - 10, open[1] + BOX_H / 2 + 6]), '次のIssueへ', [674, 142], 'next end'),
+  link(curve([review[0] - BOX_W / 2 - 6, review[1] + 6], [330, 320], [fix[0] + 50, fix[1] - BOX_H / 2 - 6]), '修正を依頼', [560, 326], 'rework'),
+  link(curve([fix[0] + BOX_W / 2 + 6, fix[1] + 6], [292, fix[1] + 8], [pr[0] - BOX_W / 2 - 6, fix[1] + 6]), 'PRを更新', [276, 452], 'rework'),
 ]
 
 const regions = [
@@ -129,7 +130,10 @@ const iconX = (r: typeof regions[number]) => r.x + r.w / 2 - r.labelW / 2 - ICON
     <ph-users-three :x="iconX(regions[0])" y="4" :width="ICON" :height="ICON" class="region-icon" />
     <image :href="markBlack" :x="iconX(regions[1])" y="4" :width="ICON" :height="ICON" class="mark-light" />
     <image :href="markWhite" :x="iconX(regions[1])" y="4" :width="ICON" :height="ICON" class="mark-dark" />
-    <ph-user :x="iconX(regions[2])" y="4" :width="ICON" :height="ICON" class="region-icon" />
+    <clipPath id="cr-avatar">
+      <circle :cx="iconX(regions[2]) + ICON / 2" :cy="4 + ICON / 2" :r="ICON / 2" />
+    </clipPath>
+    <image :href="avatar" :x="iconX(regions[2])" y="4" :width="ICON" :height="ICON" clip-path="url(#cr-avatar)" preserveAspectRatio="xMidYMid slice" />
 
     <g v-for="(a, i) in arrows" :key="i" class="arrow">
       <path :d="a.d[0]" />
@@ -192,7 +196,7 @@ path {
   text-anchor: middle;
   fill: var(--yano-accent);
   stroke: var(--yano-accent);
-  stroke-width: 0.5;
+  stroke-width: 0.65;
 }
 
 .box path {
@@ -202,6 +206,14 @@ path {
 
 .box .box-bg {
   fill: color-mix(in srgb, var(--yano-accent-soft) 45%, transparent);
+}
+
+.box.maintainer path {
+  stroke: var(--deck-maintainer);
+}
+
+.box.maintainer .box-bg {
+  fill: color-mix(in srgb, var(--deck-maintainer) 10%, transparent);
 }
 
 .box.github path {
@@ -216,6 +228,8 @@ path {
   font-size: 17px;
   text-anchor: middle;
   fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.55;
 }
 
 .arrow path {
@@ -247,12 +261,18 @@ path {
 }
 
 .link-label {
-  font-size: 15px;
+  font-size: 16px;
   text-anchor: middle;
   fill: var(--yano-muted);
+  stroke: var(--yano-muted);
+  stroke-width: 0.5;
 }
 
 .arrow.rework .link-label {
   fill: var(--yano-accent);
+  stroke: var(--yano-accent);
+}
+.arrow.end .link-label {
+  text-anchor: end;
 }
 </style>
