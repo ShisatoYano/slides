@@ -41,20 +41,31 @@ const inBox = ([x, y]: Point, [bx, by]: Point) =>
 
 const rand = mulberry32(7)
 
-function roundedBox([x, y]: Point) {
-  const w = BOX_W / 2
-  const h = BOX_H / 2
+type Side = 'top' | 'right' | 'bottom' | 'left'
+interface Tail { side: Side, base: number, tip: Point }
+
+function roundedBox([x, y]: Point, bw = BOX_W, bh = BOX_H, tail?: Tail) {
+  const w = bw / 2
+  const h = bh / 2
   const r = 9
   const corner = (cx: number, cy: number, from: number): Point[] =>
     [0, 1, 2, 3].map(i => [cx + r * Math.cos(rad(from + i * 30)), cy + r * Math.sin(rad(from + i * 30))])
+  const edge = (side: Side, [ax, ay]: Point, [bx, by]: Point, n: number): Point[] => {
+    if (tail?.side !== side) return segment(ax, ay, bx, by, n)
+    const half = 11 * Math.sign(bx - ax + by - ay)
+    const [p1, p2]: Point[] = ay === by
+      ? [[tail.base - half, ay], [tail.base + half, ay]]
+      : [[ax, tail.base - half], [ax, tail.base + half]]
+    return [...segment(ax, ay, ...p1, 3), tail.tip, ...segment(...p2, bx, by, 3)]
+  }
   const pts: Point[] = [
-    ...segment(x - w + r, y - h, x + w - r, y - h, 6),
+    ...edge('top', [x - w + r, y - h], [x + w - r, y - h], 6),
     ...corner(x + w - r, y - h + r, -90),
-    ...segment(x + w, y - h + r, x + w, y + h - r, 2),
+    ...edge('right', [x + w, y - h + r], [x + w, y + h - r], 2),
     ...corner(x + w - r, y + h - r, 0),
-    ...segment(x + w - r, y + h, x - w + r, y + h, 6),
+    ...edge('bottom', [x + w - r, y + h], [x - w + r, y + h], 6),
     ...corner(x - w + r, y + h - r, 90),
-    ...segment(x - w, y + h - r, x - w, y - h + r, 2),
+    ...edge('left', [x - w, y + h - r], [x - w, y - h + r], 2),
     ...corner(x - w + r, y - h + r, 180),
   ]
   return wobbly(pts, 1.1, rand, true)
@@ -105,7 +116,7 @@ function link(pts: Point[], label: string, at: Point, kind = '') {
   return { d: stroke(pts), head: openArrowHead(pts), label, at, kind }
 }
 
-const [release, issue, claim, send, pr, ci, review] = stages.map(st => onRing(st.deg))
+const [release, issue, claim, send, pr, ci, review, merge] = stages.map(st => onRing(st.deg))
 const [open, fix] = extras.map(e => e.at)
 const requestPts = curve([review[0] - BOX_W / 2 - 6, review[1] + 6], [330, 320], [fix[0] + 50, fix[1] - BOX_H / 2 - 6])
 const links = [
@@ -125,26 +136,37 @@ const ICON = 24
 const iconX = (r: typeof regions[number]) => r.x + r.w / 2 - r.labelW / 2 - ICON - 6
 
 const corner = ([x, y]: Point, sx: number, sy: number): Point => [x + sx * BOX_W / 2, y + sy * BOX_H / 2]
-const problems: { at: Point, text: string }[] = [
-  { at: onRing(-122), text: '1つのIssueに複数のPRが来る' },
-  { at: corner(claim, 1, 1), text: '着手を宣言せずにPRが来る' },
-  { at: corner(send, 1, -1), text: '1人が何本もPRを抱える' },
-  { at: corner(ci, 1, -1), text: 'PRが重なりCIが打ち切られ、失敗に見える' },
-  { at: requestPts[9], text: 'テストの程度が分からず確認を聞き返す往復' },
-  { at: corner(fix, -1, -1), text: 'レビュー後に止まったままのPR' },
-  { at: onRing(-50), text: 'サンプル集への追加が手作業' },
+const problems: { at: Point, lines: string[], c: Point, side: Side, base: number }[] = [
+  { at: onRing(-122), lines: ['1つのIssueに複数のPRが来る'], c: [500, 180], side: 'left', base: 172 },
+  { at: corner(claim, 1, 1), lines: ['着手を宣言せずにPRが来る'], c: [480, 190], side: 'left', base: 188 },
+  { at: corner(send, 1, -1), lines: ['1人が何本もPRを抱える'], c: [480, 280], side: 'left', base: 290 },
+  { at: corner(ci, 1, -1), lines: ['PRが重なりCIが打ち切られ、', '失敗に見える'], c: [520, 262], side: 'bottom', base: 628 },
+  { at: requestPts[9], lines: ['テストの程度が分からず', '確認を聞き返す往復'], c: [470, 252], side: 'bottom', base: 470 },
+  { at: requestPts[18], lines: ['レビュー後に止まったままのPR'], c: [500, 280], side: 'bottom', base: 386 },
+  { at: corner(merge, -1, 1), lines: ['サンプル集への追加が手作業'], c: [510, 200], side: 'right', base: 192 },
 ]
-const NUMS = '①②③④⑤⑥⑦'
 const MARK_R = 13
+const LINE = 26
+const textW = (t: string) => [...t].reduce((w, ch) => w + (ch.charCodeAt(0) < 128 ? 11 : 20), 0)
+
+function bubble({ at, lines, c, side, base }: typeof problems[number]) {
+  const w = Math.max(...lines.map(textW)) + 28
+  const h = lines.length * LINE + 18
+  const mid: Point = side === 'top' || side === 'bottom'
+    ? [base, c[1] + (side === 'top' ? -h : h) / 2]
+    : [c[0] + (side === 'left' ? -w : w) / 2, base]
+  const len = Math.hypot(mid[0] - at[0], mid[1] - at[1])
+  const reach = MARK_R + 4
+  const tip: Point = [at[0] + (mid[0] - at[0]) * reach / len, at[1] + (mid[1] - at[1]) * reach / len]
+  return [roundedBox(c, w, h, { side, base, tip }), roundedBox(c, w, h, { side, base, tip })]
+}
+
 const marks = problems.map((pb, i) => ({
   ...pb,
   num: String(i + 1),
-  line: NUMS[i] + ' ' + pb.text,
   ring: wobbly(Array.from({ length: 19 }, (_, k): Point => [pb.at[0] + MARK_R * Math.cos(rad(k * 20)), pb.at[1] + MARK_R * Math.sin(rad(k * 20))]), 0.9, rand),
 }))
-const LIST_X = 340
-const LIST_Y = 174
-const LIST_STEP = 22
+const bubbles = problems.map(bubble)
 </script>
 
 <template>
@@ -182,7 +204,12 @@ const LIST_STEP = 22
     <g v-for="(m, i) in marks" v-show="i < props.stage" :key="m.num" class="problem">
       <path :d="m.ring" class="mark" />
       <text :x="m.at[0]" :y="m.at[1] + 5.5" class="mark-num">{{ m.num }}</text>
-      <text :x="LIST_X" :y="LIST_Y + LIST_STEP * i" class="problem-text">{{ m.line }}</text>
+    </g>
+
+    <g v-for="(m, i) in marks" v-show="i === props.stage - 1" :key="'b' + m.num" class="bubble">
+      <path :d="bubbles[i][0]" class="bubble-bg" />
+      <path :d="bubbles[i][1]" class="retrace" />
+      <text v-for="(ln, k) in m.lines" :key="k" :x="m.c[0]" :y="m.c[1] + 7 + (k - (m.lines.length - 1) / 2) * LINE" class="bubble-text">{{ ln }}</text>
     </g>
   </svg>
 </template>
@@ -320,10 +347,20 @@ path {
   stroke-width: 0.5;
 }
 
-.problem-text {
-  font-size: 15px;
-  fill: var(--yano-emphasis);
+.bubble path {
   stroke: var(--yano-emphasis);
-  stroke-width: 0.5;
+  stroke-width: 2;
+}
+
+.bubble .bubble-bg {
+  fill: var(--slidev-theme-background, white);
+}
+
+.bubble-text {
+  font-size: 20px;
+  text-anchor: middle;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0.65;
 }
 </style>
