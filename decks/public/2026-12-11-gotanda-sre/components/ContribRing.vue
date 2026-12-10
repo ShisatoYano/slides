@@ -241,7 +241,7 @@ function specs(s: number): Spec[] {
   list.push(arc('send', 'pr'))
   list.push(...(s < 2 ? [arc('pr', 'ci')] : [arc('pr', 'chk'), arc('chk', 'ci')]))
   list.push(...(s < 5 ? [arc('ci', 'rev')] : [arc('ci', 'ai'), arc('ai', 'rev')]))
-  list.push(arc('rev', 'mrg'), arc('mrg', 'pub'))
+  list.push(s < 5 ? arc('rev', 'mrg') : { ...arc('rev', 'mrg'), label: '承認', at: [850, 210] }, arc('mrg', 'pub'))
   if (s >= 6) {
     const mg = P('mrg')
     list.push({ key: 'mrg-doc', pts: curve([mg[0] - BOX_W / 2 - 6, mg[1] + 10], [740, 192], [DOC[0] + DOC_W / 2 + 6, DOC[1]]), label: '', at: [0, 0], kind: 'auto' })
@@ -280,7 +280,7 @@ const added: { key: Key, label: string, from: number, w: number, caption?: strin
 const newBoxes = added.map(a => ({ ...a, at: pos(a.key, SYS_STAGES), d: [roundedBox(pos(a.key, SYS_STAGES), a.w), roundedBox(pos(a.key, SYS_STAGES), a.w)] }))
 const renames: Partial<Record<Key, { label: string, from: number, w?: number }>> = {
   claim: { label: '/claimで宣言する', from: 1, w: 152 },
-  rev: { label: '承認して投稿', from: 5 },
+  rev: { label: '判断する', from: 5 },
 }
 const wideFrames = Object.fromEntries(Object.entries(renames).filter(([, r]) => r.w)
   .map(([k, r]) => [k, [roundedBox(AT0[k as Key]!, r.w), roundedBox(AT0[k as Key]!, r.w)]])) as Partial<Record<Key, string[]>>
