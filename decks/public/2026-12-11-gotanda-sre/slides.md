@@ -145,16 +145,30 @@ layout: none
 
 <div class="mt-1 text-lg thick text-gray-500 dark:text-gray-400">AutonomousVehicleControlBeginnersGuide — 自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
 
-<div class="mt-10 flex justify-center gap-6">
-  <img src="./images/dwa.gif" class="shot" alt="障害物をよけて進むシミュレーション" />
-  <img src="./images/webbook.png" class="shot" alt="ウェブブックのトップページ" />
+<div class="mt-7 flex justify-center gap-6">
+  <figure class="flex flex-col items-center">
+    <figcaption class="caption thick">サンプルシミュレーション</figcaption>
+    <img src="./images/dwa.gif" class="shot" alt="障害物をよけて進むシミュレーション" />
+  </figure>
+  <figure class="flex flex-col items-center">
+    <figcaption class="caption thick">理論や実装を解説するウェブ書籍</figcaption>
+    <img src="./images/webbook.png" class="shot" alt="ウェブブックのトップページ" />
+  </figure>
 </div>
 
 <KeyMessage v-click="1">捌ききれない分が、渋滞になる</KeyMessage>
 
 <style>
+.caption {
+  margin-bottom: 0.5rem;
+  font-size: 1.45rem;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--yano-accent);
+}
+
 .shot {
-  height: 18rem;
+  height: 16.5rem;
   padding: 0.25rem;
   background: white;
   border: 1px solid color-mix(in srgb, var(--yano-muted) 40%, transparent);
