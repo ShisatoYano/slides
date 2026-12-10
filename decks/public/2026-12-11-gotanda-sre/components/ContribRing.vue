@@ -181,24 +181,25 @@ const BAND_B: [number, number] = [240, 760]
 const ringB = (deg: number): Point => [CX + RX_B * Math.cos(rad(deg)), CY + RY * Math.sin(rad(deg))]
 const DEG_B: Partial<Record<Key, number>> = { pub: -74, iss: -106, claim: -150, send: 145, pr: 114, chk: 90, ci: 66, ai: 35, rev: 35, mrg: -35 }
 const AT0 = Object.fromEntries(boxes.map(b => [b.key, b.at])) as Partial<Record<Key, Point>>
+const CHECK = 3
 const BOT: Point = [440, 250]
 const BOT_W = 196
 const DOC: Point = [590, 188]
 const DOC_W = 196
 
 function pos(k: Key, s: number): Point {
-  if (k === 'bot') return BOT
+  if (k === 'bot') return s < CHECK ? BOT : [390, 224]
   if (k === 'doc') return DOC
   if (s < 2 && AT0[k]) return AT0[k]
   if (k === 'open') return [850, 62]
   if (k === 'fix') return [160, 414]
-  if (k === 'rev' && s >= 4) return ringB(0)
+  if (k === 'rev' && s >= 5) return ringB(0)
   return ringB(DEG_B[k]!)
 }
 
 function degOf(k: Key, s: number) {
   if (s < 2) return stages.find(st => st.key === k)!.deg
-  return k === 'rev' && s >= 4 ? 0 : DEG_B[k]!
+  return k === 'rev' && s >= 5 ? 0 : DEG_B[k]!
 }
 
 function arcBetween(a: Key, b: Key, s: number): Point[] {
@@ -212,8 +213,14 @@ function arcBetween(a: Key, b: Key, s: number): Point[] {
 
 const requestAt = (s: number) => {
   const [rv, fx] = [pos('rev', s), pos('fix', s)]
-  return curve([rv[0] - BOX_W / 2 - 6, rv[1] + 6], [330, 320], [fx[0] + 50, fx[1] - BOX_H / 2 - 6])
+  const end: Point = [fx[0] + 50, fx[1] - BOX_H / 2 - 6]
+  if (s < CHECK) return curve([rv[0] - BOX_W / 2 - 6, rv[1] + 6], [330, 320], end)
+  // チェック項目の吹き出しの上を通すため、輪の中を水平に渡ってから降ろす
+  const start: Point = s < 5 ? [rv[0] - 40, rv[1] - BOX_H / 2 - 6] : [rv[0] - BOX_W / 2 - 6, rv[1] - 6]
+  const mid: Point = [340, 288]
+  return [...curve(start, [600, 260], mid), ...curve(mid, [300, 292], end).slice(1)]
 }
+const requestMark = (s: number) => requestAt(s)[s < CHECK ? 18 : 32]
 
 interface Spec { key: string, pts: Point[], label: string, at: Point, kind: string }
 function specs(s: number): Spec[] {
@@ -225,17 +232,17 @@ function specs(s: number): Spec[] {
     list.push(arc('claim', 'send'))
   }
   else {
-    const [cl, se] = [P('claim'), P('send')]
+    const [cl, se, bt] = [P('claim'), P('send'), P('bot')]
     list.push(
-      { key: 'claim-bot', pts: curve([cl[0] + 30, cl[1] + 27], [cl[0] + 110, BOT[1] - 40], [BOT[0] - BOT_W / 2 - 6, BOT[1] - 8]), label: '', at: [0, 0], kind: 'auto' },
-      { key: 'bot-send', pts: curve([BOT[0] - BOT_W / 2 - 6, BOT[1] + 8], [se[0] + 110, BOT[1] + 40], [se[0] + 30, se[1] - 27]), label: '', at: [0, 0], kind: 'auto' },
+      { key: 'claim-bot', pts: curve([cl[0] + 30, cl[1] + 27], [cl[0] + 110, bt[1] - 40], [bt[0] - BOT_W / 2 - 6, bt[1] - 8]), label: '', at: [0, 0], kind: 'auto' },
+      { key: 'bot-send', pts: curve([bt[0] - BOT_W / 2 - 6, bt[1] + 8], [se[0] + 110, bt[1] + 40], [se[0] + 30, se[1] - 27]), label: '', at: [0, 0], kind: 'auto' },
     )
   }
   list.push(arc('send', 'pr'))
   list.push(...(s < 2 ? [arc('pr', 'ci')] : [arc('pr', 'chk'), arc('chk', 'ci')]))
-  list.push(...(s < 4 ? [arc('ci', 'rev')] : [arc('ci', 'ai'), arc('ai', 'rev')]))
+  list.push(...(s < 5 ? [arc('ci', 'rev')] : [arc('ci', 'ai'), arc('ai', 'rev')]))
   list.push(arc('rev', 'mrg'), arc('mrg', 'pub'))
-  if (s >= 5) {
+  if (s >= 6) {
     const mg = P('mrg')
     list.push({ key: 'mrg-doc', pts: curve([mg[0] - BOX_W / 2 - 6, mg[1] + 10], [740, 192], [DOC[0] + DOC_W / 2 + 6, DOC[1]]), label: '', at: [0, 0], kind: 'auto' })
   }
@@ -243,13 +250,13 @@ function specs(s: number): Spec[] {
   list.push(
     { key: 'open-iss', pts: curve([op[0] - BOX_W / 2 - 6, op[1] - 6], [560, 36], [is[0] + 30, is[1] - BOX_H / 2 - 6]), label: '', at: [0, 0], kind: '' },
     { key: 'pub-open', pts: curve([pb[0] + BOX_W / 2 + 4, pb[1] + 2], wide ? [770, 122] : [720, 118], [op[0] - 10, op[1] + BOX_H / 2 + 6]), label: '次のIssueへ', at: wide ? [748, 140] : [674, 142], kind: 'next end' },
-    { key: 'request', pts: requestAt(s), label: '修正を依頼', at: s >= 4 ? [640, 312] : wide ? [600, 326] : [560, 326], kind: 'rework' },
+    { key: 'request', pts: requestAt(s), label: '修正を依頼', at: s >= 5 ? [636, 246] : s >= CHECK ? [636, 275] : wide ? [600, 326] : [560, 326], kind: 'rework' },
     { key: 'update', pts: curve([fx[0] + BOX_W / 2 + 6, fx[1] + 6], wide ? [(fx[0] + pr[0]) / 2, fx[1] + 8] : [292, fx[1] + 8], [pr[0] - BOX_W / 2 - 6, fx[1] + 6]), label: 'PRを更新', at: wide ? [160, 458] : [276, 452], kind: 'rework' },
   )
   return list
 }
 
-const SYS_STAGES = 6
+const SYS_STAGES = 7
 const sameAs = (a: Spec, b: Spec) => JSON.stringify([a.pts, a.at]) === JSON.stringify([b.pts, b.at])
 const lines: (Spec & { d: string[], head: string, stages: number[], drawn: boolean })[] = []
 for (let s = 0; s <= SYS_STAGES; s++) {
@@ -267,30 +274,35 @@ for (let s = 0; s <= SYS_STAGES; s++) {
 const added: { key: Key, label: string, from: number, w: number, caption?: string }[] = [
   { key: 'bot', label: 'botがIssueにアサイン', from: 1, w: BOT_W, caption: '重複は断る' },
   { key: 'chk', label: '事前チェック', from: 2, w: BOX_W, caption: 'PR_Evidence' },
-  { key: 'ai', label: 'AIレビュー', from: 4, w: BOX_W, caption: '30分ごとに巡回' },
-  { key: 'doc', label: 'ドキュメント自動更新', from: 5, w: DOC_W },
+  { key: 'ai', label: 'AIレビュー', from: 5, w: BOX_W, caption: '30分ごとに巡回' },
+  { key: 'doc', label: 'ドキュメント自動更新', from: 6, w: DOC_W },
 ]
 const newBoxes = added.map(a => ({ ...a, at: pos(a.key, SYS_STAGES), d: [roundedBox(pos(a.key, SYS_STAGES), a.w), roundedBox(pos(a.key, SYS_STAGES), a.w)] }))
 const renames: Partial<Record<Key, { label: string, from: number, w?: number }>> = {
   claim: { label: '/claimで宣言する', from: 1, w: 152 },
-  rev: { label: '承認して投稿', from: 4 },
+  rev: { label: '承認して投稿', from: 5 },
 }
 const wideFrames = Object.fromEntries(Object.entries(renames).filter(([, r]) => r.w)
   .map(([k, r]) => [k, [roundedBox(AT0[k as Key]!, r.w), roundedBox(AT0[k as Key]!, r.w)]])) as Partial<Record<Key, string[]>>
-const ciCaption = { text: '12→4ジョブ', from: 3 }
+const ciCaption = { text: '12→4ジョブ', from: 4 }
+const checkNote = {
+  at: [510, 335] as Point,
+  lines: ['✓確認方法　✓画像・GIF　✓担当Issue', '→ 落ちたら理由をbotがコメント'],
+  d: roundedBox([510, 335], 344, 62, { side: 'bottom', base: 500, tip: [500, 383] }),
+}
 
 const translate = (dx: number, dy: number) => ({ transform: `translate(${dx}px, ${dy}px)` })
 const shift = (from: Point, to: Point) => translate(to[0] - from[0], to[1] - from[1])
 const boxMove = (b: typeof boxes[number]) => shift(b.at, pos(b.key, L.value))
 
-const markGone = [1, 1, Infinity, 3, 2, Infinity, 5]
+const markGone = [1, 1, Infinity, 4, 2, Infinity, 6]
 function markAt(i: number, s: number): Point {
   switch (i) {
     // 帯が広がると右上の角が破線に重なるので左上へ移す
     case 2: return corner(pos('send', s), s < 2 ? 1 : -1, -1)
     case 3: return corner(pos('ci', s), 1, -1)
     case 4: return requestAt(s)[9]
-    case 5: return requestAt(s)[18]
+    case 5: return requestMark(s)
     case 6: return corner(pos('mrg', s), -1, 1)
     default: return problems[i].at
   }
@@ -310,7 +322,7 @@ const nameShift = (i: number) => translate(wideNow.value ? [-40, 0, 40][i] : 0, 
 const TAG_LINE = 24
 const tags = [
   { at: [130, 250] as Point, lines: ['③ 同時に開ける', 'PRは2本まで'], w: 152 },
-  { at: [575, 348] as Point, lines: ['⑥ 14日で催促・28日でクローズ'], w: 284 },
+  { at: [392, 477] as Point, lines: ['⑥ 14日で催促・28日でクローズ'], w: 284 },
   { at: [650, 474] as Point, lines: ['④ 量の調整は手作業'], w: 192 },
 ].map(t => ({ ...t, d: roundedBox(t.at, t.w, t.lines.length * TAG_LINE + 12) }))
 const legend = [roundedBox([800, 424], 34, 18), roundedBox([800, 448], 34, 18)]
@@ -362,11 +374,17 @@ const legend = [roundedBox([800, 424], 34, 18), roundedBox([800, 448], 34, 18)]
     </g>
 
     <template v-if="isSystem">
-      <g v-for="b in newBoxes" :key="b.key" :class="['box', 'auto', 'pop', { hide: L < b.from }]">
-        <path :d="b.d[0]" class="box-bg" />
-        <path :d="b.d[1]" class="retrace" />
-        <text :x="b.at[0]" :y="b.at[1] + 6" class="box-label">{{ b.label }}</text>
-        <text v-if="b.caption" :x="b.at[0]" :y="b.at[1] + BOX_H / 2 + 18" class="caption">{{ b.caption }}</text>
+      <g v-for="b in newBoxes" :key="b.key" :style="shift(b.at, pos(b.key, L))" class="mover">
+        <g :class="['box', 'auto', 'pop', { hide: L < b.from }]">
+          <path :d="b.d[0]" class="box-bg" />
+          <path :d="b.d[1]" class="retrace" />
+          <text :x="b.at[0]" :y="b.at[1] + 6" class="box-label">{{ b.label }}</text>
+          <text v-if="b.caption" :x="b.at[0]" :y="b.at[1] + BOX_H / 2 + 18" class="caption">{{ b.caption }}</text>
+        </g>
+      </g>
+      <g :class="['check-note', 'pop', { hide: L < CHECK }]">
+        <path :d="checkNote.d" />
+        <text v-for="(ln, k) in checkNote.lines" :key="k" :x="checkNote.at[0]" :y="checkNote.at[1] + 6.5 + (k - 0.5) * TAG_LINE" :class="k === 0 ? 'check-item' : 'check-result'">{{ ln }}</text>
       </g>
     </template>
 
@@ -657,6 +675,29 @@ path {
   fill: var(--yano-muted);
   stroke: var(--yano-muted);
   stroke-width: 0.55;
+}
+
+.check-note path {
+  fill: var(--slidev-theme-background, white);
+  stroke: var(--yano-accent);
+  stroke-width: 2.6;
+}
+
+.check-item,
+.check-result {
+  font-size: 18px;
+  text-anchor: middle;
+  stroke-width: 0.55;
+}
+
+.check-item {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.check-result {
+  fill: var(--yano-accent);
+  stroke: var(--yano-accent);
 }
 
 .legend-auto {
