@@ -179,9 +179,10 @@ const L = computed(() => (isSystem ? props.stage : 0))
 const RX_B = 409
 const BAND_B: [number, number] = [240, 760]
 const ringB = (deg: number): Point => [CX + RX_B * Math.cos(rad(deg)), CY + RY * Math.sin(rad(deg))]
-const DEG_B: Partial<Record<Key, number>> = { pub: -74, iss: -106, claim: -145, send: 145, pr: 114, chk: 90, ci: 66, ai: 35, rev: 35, mrg: -35 }
+const DEG_B: Partial<Record<Key, number>> = { pub: -74, iss: -106, claim: -150, send: 145, pr: 114, chk: 90, ci: 66, ai: 35, rev: 35, mrg: -35 }
 const AT0 = Object.fromEntries(boxes.map(b => [b.key, b.at])) as Partial<Record<Key, Point>>
-const BOT: Point = [410, 250]
+const BOT: Point = [440, 250]
+const BOT_W = 196
 const DOC: Point = [590, 188]
 const DOC_W = 196
 
@@ -226,8 +227,8 @@ function specs(s: number): Spec[] {
   else {
     const [cl, se] = [P('claim'), P('send')]
     list.push(
-      { key: 'claim-bot', pts: curve([cl[0] + 30, cl[1] + 27], [cl[0] + 110, BOT[1] - 40], [BOT[0] - BOX_W / 2 - 6, BOT[1] - 8]), label: '', at: [0, 0], kind: 'auto' },
-      { key: 'bot-send', pts: curve([BOT[0] - BOX_W / 2 - 6, BOT[1] + 8], [se[0] + 110, BOT[1] + 40], [se[0] + 30, se[1] - 27]), label: '', at: [0, 0], kind: 'auto' },
+      { key: 'claim-bot', pts: curve([cl[0] + 30, cl[1] + 27], [cl[0] + 110, BOT[1] - 40], [BOT[0] - BOT_W / 2 - 6, BOT[1] - 8]), label: '', at: [0, 0], kind: 'auto' },
+      { key: 'bot-send', pts: curve([BOT[0] - BOT_W / 2 - 6, BOT[1] + 8], [se[0] + 110, BOT[1] + 40], [se[0] + 30, se[1] - 27]), label: '', at: [0, 0], kind: 'auto' },
     )
   }
   list.push(arc('send', 'pr'))
@@ -264,16 +265,18 @@ for (let s = 0; s <= SYS_STAGES; s++) {
 }
 
 const added: { key: Key, label: string, from: number, w: number, caption?: string }[] = [
-  { key: 'bot', label: 'botが担当に', from: 1, w: BOX_W, caption: '重複は断る' },
+  { key: 'bot', label: 'botがIssueにアサイン', from: 1, w: BOT_W, caption: '重複は断る' },
   { key: 'chk', label: '事前チェック', from: 2, w: BOX_W, caption: 'PR_Evidence' },
   { key: 'ai', label: 'AIレビュー', from: 4, w: BOX_W, caption: '30分ごとに巡回' },
   { key: 'doc', label: 'ドキュメント自動更新', from: 5, w: DOC_W },
 ]
 const newBoxes = added.map(a => ({ ...a, at: pos(a.key, SYS_STAGES), d: [roundedBox(pos(a.key, SYS_STAGES), a.w), roundedBox(pos(a.key, SYS_STAGES), a.w)] }))
-const renames: Partial<Record<Key, { label: string, from: number }>> = {
-  claim: { label: '/claimで名乗る', from: 1 },
+const renames: Partial<Record<Key, { label: string, from: number, w?: number }>> = {
+  claim: { label: '/claimで宣言する', from: 1, w: 152 },
   rev: { label: '承認して投稿', from: 4 },
 }
+const wideFrames = Object.fromEntries(Object.entries(renames).filter(([, r]) => r.w)
+  .map(([k, r]) => [k, [roundedBox(AT0[k as Key]!, r.w), roundedBox(AT0[k as Key]!, r.w)]])) as Partial<Record<Key, string[]>>
 const ciCaption = { text: '12→4ジョブ', from: 3 }
 
 const translate = (dx: number, dy: number) => ({ transform: `translate(${dx}px, ${dy}px)` })
@@ -345,8 +348,14 @@ const legend = [roundedBox([800, 424], 34, 18), roundedBox([800, 448], 34, 18)]
     </template>
 
     <g v-for="b in boxes" :key="b.label" :style="isSystem ? boxMove(b) : undefined" :class="['box', b.owner, 'mover', { auto: isSystem && b.key === 'ci' && L >= ciCaption.from }]">
-      <path :d="b.d[0]" class="box-bg" />
-      <path :d="b.d[1]" class="retrace" />
+      <g :class="{ fade: isSystem, hide: isSystem && wideFrames[b.key] && L >= renames[b.key]!.from }">
+        <path :d="b.d[0]" class="box-bg" />
+        <path :d="b.d[1]" class="retrace" />
+      </g>
+      <g v-if="isSystem && wideFrames[b.key]" :class="['fade', { hide: L < renames[b.key]!.from }]">
+        <path :d="wideFrames[b.key]![0]" class="box-bg" />
+        <path :d="wideFrames[b.key]![1]" class="retrace" />
+      </g>
       <text :x="b.at[0]" :y="b.at[1] + 6" :class="['box-label', 'fade', { hide: isSystem && renames[b.key] && L >= renames[b.key]!.from }]">{{ b.label }}</text>
       <text v-if="isSystem && renames[b.key]" :x="b.at[0]" :y="b.at[1] + 6" :class="['box-label', 'fade', { hide: L < renames[b.key]!.from }]">{{ renames[b.key]!.label }}</text>
       <text v-if="isSystem && b.key === 'ci'" :x="b.at[0]" :y="b.at[1] + BOX_H / 2 + 18" :class="['caption', 'fade', { hide: L < ciCaption.from }]">{{ ciCaption.text }}</text>
