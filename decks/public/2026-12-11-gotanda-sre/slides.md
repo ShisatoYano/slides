@@ -145,39 +145,38 @@ layout: none
 
 <div class="mt-1 text-lg thick text-gray-500 dark:text-gray-400">AutonomousVehicleControlBeginnersGuide — 自動運転のアルゴリズムをPythonで学ぶ入門書OSS</div>
 
-<div class="mt-5 grid grid-cols-[21rem_minmax(0,1fr)] gap-10 items-center">
-
-<img src="./images/dwa.gif" class="sim" />
-
-<div>
-  <div class="stats">
-    <div><span class="stat-label">スター</span><span class="num">1,980</span></div>
-    <div><span class="stat-label">フォーク</span><span class="num">367</span></div>
-    <div><span class="stat-label">コントリビューター</span><span class="num">57人</span></div>
-  </div>
-  <div class="mt-1 text-xs text-gray-400">2026年12月10日時点、botを除く</div>
-  <div class="mt-5 text-xl thick">毎日のようにIssueやPRが届く</div>
-  <div v-click="1" class="mt-4 text-xl thick text-[var(--yano-muted)]">捌くのはメンテナの自分1人</div>
+<div class="mt-4 flex gap-6">
+  <img src="./images/dwa.gif" class="shot" alt="障害物をよけて進むシミュレーション" />
+  <img src="./images/webbook.png" class="shot" alt="ウェブブックのトップページ" />
 </div>
 
+<div class="mt-4 stats">
+  <div><span class="stat-label">スター</span><span class="num">1,980</span></div>
+  <div><span class="stat-label">フォーク</span><span class="num">367</span></div>
+  <div><span class="stat-label">コントリビューター</span><span class="num">57人</span></div>
+  <div class="text-xs text-gray-400">2026年12月10日時点、botを除く</div>
+</div>
+
+<div class="mt-3 flex gap-10 text-xl">
+  <div class="thick">毎日のようにIssueやPRが届く</div>
+  <div v-click="1" class="thick text-[var(--yano-muted)]">捌くのはメンテナの自分1人</div>
 </div>
 
 <KeyMessage v-click="2">捌ききれない分が、渋滞になる</KeyMessage>
 
 <style>
-.sim {
-  width: 21rem;
-  height: 21rem;
+.shot {
+  height: 14rem;
   padding: 0.25rem;
-  object-fit: contain;
   background: white;
   border: 1px solid color-mix(in srgb, var(--yano-muted) 40%, transparent);
   border-radius: 0.375rem;
 }
 
 .stats {
-  display: grid;
-  gap: 0.4rem;
+  display: flex;
+  align-items: baseline;
+  gap: 2.5rem;
 }
 
 .stats .num {
@@ -187,8 +186,7 @@ layout: none
 }
 
 .stat-label {
-  display: inline-block;
-  width: 10rem;
+  margin-right: 0.6rem;
   font-size: 1rem;
   color: var(--yano-muted);
 }
@@ -202,7 +200,7 @@ layout: none
 </style>
 
 <!--
-30秒。メンテナをしている自動運転の入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション。スターは約2,000、コントリビューターは57人。毎日のようにIssueやPRが届くのは嬉しい
+30秒。メンテナをしている自動運転の入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション、右はウェブブックのトップページ。スターは約2,000、コントリビューターは57人。毎日のようにIssueやPRが届くのは嬉しい
 → (クリック)でも、捌くのはメンテナの自分1人
 → (クリック)捌ききれない分が、渋滞になる
 -->
