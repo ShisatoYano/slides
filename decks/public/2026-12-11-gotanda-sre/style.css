@@ -7,3 +7,12 @@
 .slidev-page {
   -webkit-text-stroke: 0.015em currentColor;
 }
+
+/* ContribRing のメンテナ領域の塗り。アドオンの --yano-* は端末用の色を除くと赤・青・灰しか無いため、デッキ側で足す */
+:root {
+  --deck-maintainer: #d97706;
+}
+
+html.dark {
+  --deck-maintainer: #fbbf24;
+}

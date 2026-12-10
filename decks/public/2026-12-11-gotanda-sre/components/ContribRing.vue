@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { mulberry32, type Point, segment, wobbly } from '../lib/hand'
+import markBlack from '../images/github-invertocat-black.svg'
+import markWhite from '../images/github-invertocat-white.svg'
 
 const W = 1000
 const H = 440
 const CX = 500
-const CY = 228
+const CY = 250
 const RX = 365
-const RY = 172
+const RY = 160
 const BOX_W = 128
 const BOX_H = 42
 const GAP = 8
@@ -15,14 +17,18 @@ const BAND_R = 680
 
 type Owner = 'contributor' | 'github' | 'maintainer'
 const stages: { label: string, deg: number, owner: Owner }[] = [
-  { label: '公開', deg: -74, owner: 'github' },
-  { label: 'Issue', deg: -106, owner: 'github' },
+  { label: '公開される', deg: -74, owner: 'github' },
+  { label: 'Issueが立つ', deg: -106, owner: 'github' },
   { label: '担当を名乗る', deg: -145, owner: 'contributor' },
   { label: 'PRを出す', deg: 145, owner: 'contributor' },
-  { label: 'PR', deg: 106, owner: 'github' },
-  { label: 'CI', deg: 74, owner: 'github' },
+  { label: 'PRが開く', deg: 106, owner: 'github' },
+  { label: 'CIが回る', deg: 74, owner: 'github' },
   { label: 'レビュー', deg: 35, owner: 'maintainer' },
   { label: 'マージ', deg: -35, owner: 'maintainer' },
+]
+const extras: { label: string, at: Point, owner: Owner }[] = [
+  { label: 'Issueを立てる', at: [830, 62], owner: 'maintainer' },
+  { label: '修正する', at: [240, 250], owner: 'contributor' },
 ]
 
 const rad = (deg: number) => (deg * Math.PI) / 180
@@ -84,34 +90,46 @@ function curve(s: Point, c: Point, e: Point, n = 24): Point[] {
   })
 }
 
-const boxes = stages.map(s => ({ ...s, at: onRing(s.deg), d: [roundedBox(onRing(s.deg)), roundedBox(onRing(s.deg))] }))
-const arrows = stages.map((_, i) => {
-  const pts = arcOutsideBoxes(i, (i + 1) % stages.length)
+const boxes = [...stages.map(s => ({ ...s, at: onRing(s.deg) })), ...extras]
+  .map(b => ({ ...b, d: [roundedBox(b.at), roundedBox(b.at)] }))
+// 公開から次の Issue へは、メンテナが Issue を立てる箱を経由するので円周ではつながない
+const arrows = stages.slice(1).map((_, i) => {
+  const pts = arcOutsideBoxes(i + 1, (i + 2) % stages.length)
   return { d: stroke(pts), head: openArrowHead(pts) }
 })
 
-const review = onRing(35)
-const ci = onRing(74)
-const issue = onRing(-106)
-const reworkPts = curve([review[0] - BOX_W / 2 - 6, review[1] - 4], [660, 300], [ci[0] + 10, ci[1] - BOX_H / 2 - 6])
-const rework = { d: stroke(reworkPts), head: openArrowHead(reworkPts) }
+function link(pts: Point[], label: string, at: Point, kind = '') {
+  return { d: stroke(pts), head: openArrowHead(pts), label, at, kind }
+}
 
-const openPts = curve([735, 205], [560, 190], [issue[0] + 40, issue[1] + BOX_H / 2 + 6])
-const openIssue = { d: stroke(openPts), head: openArrowHead(openPts) }
+const [release, issue, , , pr, , review] = stages.map(st => onRing(st.deg))
+const [open, fix] = extras.map(e => e.at)
+const links = [
+  link(curve([open[0] - BOX_W / 2 - 6, open[1] - 4], [560, 28], [issue[0] + 30, issue[1] - BOX_H / 2 - 6]), '', [0, 0]),
+  link(curve([release[0] + BOX_W / 2 + 4, release[1] - 4], [760, 108], [open[0] - 10, open[1] + BOX_H / 2 + 6]), '次のIssueへ', [722, 80], 'next'),
+  link(curve([review[0] - BOX_W / 2 - 6, review[1] - 4], [500, 300], [fix[0] + BOX_W / 2 + 6, fix[1] + 8]), '修正を依頼', [510, 288], 'rework'),
+  link(curve([fix[0] + 40, fix[1] + BOX_H / 2 + 6], [300, 340], [pr[0] - BOX_W / 2 + 6, pr[1] - BOX_H / 2 - 6]), 'PRを更新', [240, 300], 'rework'),
+]
 
 const regions = [
-  { owner: 'contributor', x: 0, w: BAND_L, label: 'コントリビューター' },
-  { owner: 'github', x: BAND_L, w: BAND_R - BAND_L, label: 'GitHub' },
-  { owner: 'maintainer', x: BAND_R, w: W - BAND_R, label: 'メンテナ' },
+  { owner: 'contributor', x: 0, w: BAND_L, label: 'コントリビューター', labelW: 180 },
+  { owner: 'github', x: BAND_L, w: BAND_R - BAND_L, label: 'GitHub', labelW: 76 },
+  { owner: 'maintainer', x: BAND_R, w: W - BAND_R, label: 'メンテナ', labelW: 80 },
 ]
 const borders = [BAND_L, BAND_R].map(x => wobbly(segment(x, 0, x, H, 20), 1.6, rand))
+const ICON = 24
+const iconX = (r: typeof regions[number]) => r.x + r.w / 2 - r.labelW / 2 - ICON - 6
 </script>
 
 <template>
-  <svg class="contrib-ring" :viewBox="`0 0 ${W} ${H}`" role="img" aria-label="中央の帯がGitHub、左がコントリビューター、右がメンテナ。Issueから公開までが一周する輪">
+  <svg class="contrib-ring" :viewBox="`0 0 ${W} ${H}`" role="img" aria-label="中央の帯がGitHub、左がコントリビューター、右がメンテナ。Issueを立ててから公開されるまでが一周する輪">
     <rect v-for="r in regions" :key="r.owner" :x="r.x" y="0" :width="r.w" :height="H" :class="['region', r.owner]" />
     <path v-for="(d, i) in borders" :key="i" :d="d" class="border" />
     <text v-for="r in regions" :key="r.label" :x="r.x + r.w / 2" y="24" class="region-name">{{ r.label }}</text>
+    <ph-users-three :x="iconX(regions[0])" y="4" :width="ICON" :height="ICON" class="region-icon" />
+    <image :href="markBlack" :x="iconX(regions[1])" y="4" :width="ICON" :height="ICON" class="mark-light" />
+    <image :href="markWhite" :x="iconX(regions[1])" y="4" :width="ICON" :height="ICON" class="mark-dark" />
+    <ph-user :x="iconX(regions[2])" y="4" :width="ICON" :height="ICON" class="region-icon" />
 
     <g v-for="(a, i) in arrows" :key="i" class="arrow">
       <path :d="a.d[0]" />
@@ -119,19 +137,12 @@ const borders = [BAND_L, BAND_R].map(x => wobbly(segment(x, 0, x, H, 20), 1.6, r
       <path :d="a.head" />
     </g>
 
-    <g class="arrow">
-      <path :d="openIssue.d[0]" />
-      <path :d="openIssue.d[1]" class="retrace" />
-      <path :d="openIssue.head" />
+    <g v-for="l in links" :key="l.label + l.at[0]" :class="['arrow', l.kind]">
+      <path :d="l.d[0]" />
+      <path :d="l.d[1]" class="retrace" />
+      <path :d="l.head" />
+      <text v-if="l.label" :x="l.at[0]" :y="l.at[1]" class="link-label">{{ l.label }}</text>
     </g>
-    <text x="745" y="228" class="open-label">Issueを立てる</text>
-
-    <g class="arrow rework">
-      <path :d="rework.d[0]" />
-      <path :d="rework.d[1]" class="retrace" />
-      <path :d="rework.head" />
-    </g>
-    <text x="590" y="312" class="rework-label">修正して再びCIへ</text>
 
     <g v-for="b in boxes" :key="b.label" :class="['box', b.owner]">
       <path :d="b.d[0]" class="box-bg" />
@@ -166,7 +177,7 @@ path {
 }
 
 .region.maintainer {
-  fill: color-mix(in srgb, var(--yano-term-green) 6%, transparent);
+  fill: color-mix(in srgb, var(--deck-maintainer) 7%, transparent);
 }
 
 .border {
@@ -213,18 +224,35 @@ path {
 }
 
 
-.open-label {
-  font-size: 15px;
-  fill: var(--yano-muted);
-}
 
 .arrow.rework path {
   stroke: var(--yano-accent);
 }
 
-.rework-label {
+.region-icon {
+  color: var(--yano-accent);
+}
+
+.mark-dark,
+:global(html.dark) .mark-light {
+  display: none;
+}
+
+:global(html.dark) .mark-dark {
+  display: inline;
+}
+
+.arrow.next path {
+  stroke-dasharray: 3 5;
+}
+
+.link-label {
   font-size: 15px;
   text-anchor: middle;
+  fill: var(--yano-muted);
+}
+
+.arrow.rework .link-label {
   fill: var(--yano-accent);
 }
 </style>
