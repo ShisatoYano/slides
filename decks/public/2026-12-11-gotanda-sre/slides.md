@@ -150,19 +150,7 @@ layout: none
   <img src="./images/webbook.png" class="shot" alt="ウェブブックのトップページ" />
 </div>
 
-<div class="mt-4 stats">
-  <div><span class="stat-label">スター</span><span class="num">1,980</span></div>
-  <div><span class="stat-label">フォーク</span><span class="num">367</span></div>
-  <div><span class="stat-label">コントリビューター</span><span class="num">57人</span></div>
-  <div class="text-xs text-gray-400">2026年12月10日時点、botを除く</div>
-</div>
-
-<div class="mt-3 flex gap-10 text-xl">
-  <div class="thick">毎日のようにIssueやPRが届く</div>
-  <div v-click="1" class="thick text-[var(--yano-muted)]">捌くのはメンテナの自分1人</div>
-</div>
-
-<KeyMessage v-click="2">捌ききれない分が、渋滞になる</KeyMessage>
+<KeyMessage v-click="1">捌ききれない分が、渋滞になる</KeyMessage>
 
 <style>
 .shot {
@@ -173,35 +161,15 @@ layout: none
   border-radius: 0.375rem;
 }
 
-.stats {
-  display: flex;
-  align-items: baseline;
-  gap: 2.5rem;
-}
-
-.stats .num {
-  font-size: 2rem;
-  font-weight: 900;
-  color: var(--yano-accent);
-}
-
-.stat-label {
-  margin-right: 0.6rem;
-  font-size: 1rem;
-  color: var(--yano-muted);
-}
-
 /* 2枚目の項目名と同じく、疑似太字を避けて縁取りで太く見せる */
-.thick,
-.stat-label {
+.thick {
   font-weight: 400;
   -webkit-text-stroke: 0.03em currentColor;
 }
 </style>
 
 <!--
-30秒。メンテナをしている自動運転の入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション、右はウェブブックのトップページ。スターは約2,000、コントリビューターは57人。毎日のようにIssueやPRが届くのは嬉しい
-→ (クリック)でも、捌くのはメンテナの自分1人
+30秒。メンテナをしている自動運転の入門書OSS。左は障害物をよけながら進むアルゴリズムのシミュレーション、右はウェブブックのトップページ。スターは1,980、フォークは367、コントリビューターは57人(2026年12月10日時点、botを除く)。毎日のようにIssueやPRが届くのは嬉しい。でも、捌くのはメンテナの自分1人
 → (クリック)捌ききれない分が、渋滞になる
 -->
 
