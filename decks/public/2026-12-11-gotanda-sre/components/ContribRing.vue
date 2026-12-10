@@ -284,7 +284,7 @@ const renames: Partial<Record<Key, { label: string, from: number, w?: number }>>
 }
 const wideFrames = Object.fromEntries(Object.entries(renames).filter(([, r]) => r.w)
   .map(([k, r]) => [k, [roundedBox(AT0[k as Key]!, r.w), roundedBox(AT0[k as Key]!, r.w)]])) as Partial<Record<Key, string[]>>
-const ciCaption = { text: '12→4ジョブ', from: 4 }
+const ciCaption = { lines: ['PRは一部だけ', '全部は週1回'], from: 4 }
 const checkNote = {
   at: [510, 335] as Point,
   lines: ['✓確認方法　✓画像・GIF　✓担当Issue', '→ 落ちたら理由をbotがコメント'],
@@ -322,8 +322,8 @@ const nameShift = (i: number) => translate(wideNow.value ? [-40, 0, 40][i] : 0, 
 const TAG_LINE = 24
 const tags = [
   { at: [130, 250] as Point, lines: ['③ 同時に開ける', 'PRは2本まで'], w: 152 },
-  { at: [392, 477] as Point, lines: ['⑥ 14日で催促・28日でクローズ'], w: 284 },
-  { at: [650, 474] as Point, lines: ['④ 量の調整は手作業'], w: 192 },
+  { at: [392, 480] as Point, lines: ['⑥ 14日で催促・28日でクローズ'], w: 284 },
+  { at: [650, 480] as Point, lines: ['④ 量の調整は手作業'], w: 192 },
 ].map(t => ({ ...t, d: roundedBox(t.at, t.w, t.lines.length * TAG_LINE + 12) }))
 const legend = [roundedBox([800, 424], 34, 18), roundedBox([800, 448], 34, 18)]
 </script>
@@ -370,7 +370,9 @@ const legend = [roundedBox([800, 424], 34, 18), roundedBox([800, 448], 34, 18)]
       </g>
       <text :x="b.at[0]" :y="b.at[1] + 6" :class="['box-label', 'fade', { hide: isSystem && renames[b.key] && L >= renames[b.key]!.from }]">{{ b.label }}</text>
       <text v-if="isSystem && renames[b.key]" :x="b.at[0]" :y="b.at[1] + 6" :class="['box-label', 'fade', { hide: L < renames[b.key]!.from }]">{{ renames[b.key]!.label }}</text>
-      <text v-if="isSystem && b.key === 'ci'" :x="b.at[0]" :y="b.at[1] + BOX_H / 2 + 18" :class="['caption', 'fade', { hide: L < ciCaption.from }]">{{ ciCaption.text }}</text>
+      <template v-if="isSystem && b.key === 'ci'">
+        <text v-for="(ln, k) in ciCaption.lines" :key="k" :x="b.at[0]" :y="b.at[1] + BOX_H / 2 + 18 + k * 18" :class="['caption', 'fade', { hide: L < ciCaption.from }]">{{ ln }}</text>
+      </template>
     </g>
 
     <template v-if="isSystem">
