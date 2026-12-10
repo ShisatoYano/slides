@@ -256,7 +256,7 @@ function specs(s: number): Spec[] {
   return list
 }
 
-const SYS_STAGES = 7
+const SYS_STAGES = 6
 const sameAs = (a: Spec, b: Spec) => JSON.stringify([a.pts, a.at]) === JSON.stringify([b.pts, b.at])
 const lines: (Spec & { d: string[], head: string, stages: number[], drawn: boolean })[] = []
 for (let s = 0; s <= SYS_STAGES; s++) {
@@ -285,6 +285,7 @@ const renames: Partial<Record<Key, { label: string, from: number, w?: number }>>
 const wideFrames = Object.fromEntries(Object.entries(renames).filter(([, r]) => r.w)
   .map(([k, r]) => [k, [roundedBox(AT0[k as Key]!, r.w), roundedBox(AT0[k as Key]!, r.w)]])) as Partial<Record<Key, string[]>>
 const ciCaption = { lines: ['PRは一部だけ', '全部は週1回'], from: 4 }
+const NOTE_LINE = 24
 const checkNote = {
   at: [510, 335] as Point,
   lines: ['✓確認方法　✓画像・GIF　✓担当Issue', '→ 落ちたら理由をbotがコメント'],
@@ -319,13 +320,7 @@ const borderShift = (i: number) => translate(wideNow.value ? BAND_B[i] - [BAND_L
 const borderTail = [BAND_L, BAND_R].map(x => wobbly(segment(x, H, x, VH, 2), 1.6, rand))
 const nameShift = (i: number) => translate(wideNow.value ? [-40, 0, 40][i] : 0, 0)
 
-const TAG_LINE = 24
-const tags = [
-  { at: [130, 250] as Point, lines: ['③ 同時に開ける', 'PRは2本まで'], w: 152 },
-  { at: [392, 480] as Point, lines: ['⑥ 14日で催促・28日でクローズ'], w: 284 },
-  { at: [650, 480] as Point, lines: ['④ 量の調整は手作業'], w: 192 },
-].map(t => ({ ...t, d: roundedBox(t.at, t.w, t.lines.length * TAG_LINE + 12) }))
-const legend = [roundedBox([800, 424], 34, 18), roundedBox([800, 448], 34, 18)]
+const legend = roundedBox([800, 448], 34, 18)
 </script>
 
 <template>
@@ -386,29 +381,23 @@ const legend = [roundedBox([800, 424], 34, 18), roundedBox([800, 448], 34, 18)]
       </g>
       <g :class="['check-note', 'pop', { hide: L < CHECK }]">
         <path :d="checkNote.d" />
-        <text v-for="(ln, k) in checkNote.lines" :key="k" :x="checkNote.at[0]" :y="checkNote.at[1] + 6.5 + (k - 0.5) * TAG_LINE" :class="k === 0 ? 'check-item' : 'check-result'">{{ ln }}</text>
+        <text v-for="(ln, k) in checkNote.lines" :key="k" :x="checkNote.at[0]" :y="checkNote.at[1] + 6.5 + (k - 0.5) * NOTE_LINE" :class="k === 0 ? 'check-item' : 'check-result'">{{ ln }}</text>
       </g>
     </template>
 
     <g
       v-for="(m, i) in marks" v-show="isSystem || i < props.stage" :key="m.num"
       :style="isSystem ? shift(m.at, markAt(i, L)) : undefined"
-      :class="['problem', { mover: isSystem, fade: isSystem, hide: isSystem && L >= markGone[i], rule: isSystem && L >= SYS_STAGES }]"
+      :class="['problem', { mover: isSystem, fade: isSystem, hide: isSystem && L >= markGone[i] }]"
     >
       <path :d="m.ring" class="mark" />
       <text :x="m.at[0]" :y="m.at[1] + 5.5" class="mark-num">{{ m.num }}</text>
     </g>
 
     <template v-if="isSystem">
-      <g v-for="(t, i) in tags" :key="i" :class="['tag', 'fade', { hide: L < SYS_STAGES }]">
-        <path :d="t.d" />
-        <text v-for="(ln, k) in t.lines" :key="k" :x="t.at[0]" :y="t.at[1] + 6.5 + (k - (t.lines.length - 1) / 2) * TAG_LINE" class="tag-text">{{ ln }}</text>
-      </g>
       <g :class="['legend', 'fade', { hide: L < 1 }]">
-        <path :d="legend[0]" class="legend-auto" />
-        <text x="826" y="430" class="legend-text">システム化済み</text>
-        <path :d="legend[1]" class="legend-rule" />
-        <text x="826" y="454" class="legend-text">ルールだけ</text>
+        <path :d="legend" class="legend-auto" />
+        <text x="826" y="454" class="legend-text">システム化済み</text>
       </g>
     </template>
 
@@ -651,32 +640,6 @@ path {
   fill: var(--yano-accent);
   stroke: var(--yano-accent);
   stroke-width: 0.5;
-}
-
-.problem.rule .mark {
-  stroke: var(--yano-muted);
-  stroke-dasharray: 4 3;
-}
-
-.problem.rule .mark-num {
-  fill: var(--yano-muted);
-  stroke: var(--yano-muted);
-}
-
-.tag path,
-.legend-rule {
-  fill: var(--slidev-theme-background, white);
-  stroke: var(--yano-muted);
-  stroke-width: 2;
-  stroke-dasharray: 6 5;
-}
-
-.tag-text {
-  font-size: 18px;
-  text-anchor: middle;
-  fill: var(--yano-muted);
-  stroke: var(--yano-muted);
-  stroke-width: 0.55;
 }
 
 .check-note path {
