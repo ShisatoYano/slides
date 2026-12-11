@@ -1,0 +1,18 @@
+/* アドオンの見出し用フォント(Zen Kaku Gothic New)を、このデッキだけ本文と同じ手書き風にする */
+:root {
+  --yano-font-heading: 'Yomogi', var(--slidev-font-sans, sans-serif);
+}
+
+/* Yomogi は 400 のみで、font-weight を上げると疑似太字になるため、縁取りで線を太く見せる */
+.slidev-page {
+  -webkit-text-stroke: 0.015em currentColor;
+}
+
+/* ContribRing のメンテナ領域の塗り。アドオンの --yano-* は端末用の色を除くと赤・青・灰しか無いため、デッキ側で足す */
+:root {
+  --deck-maintainer: #d97706;
+}
+
+html.dark {
+  --deck-maintainer: #fbbf24;
+}
