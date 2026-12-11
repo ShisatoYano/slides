@@ -320,9 +320,15 @@ clicks: 6
 
 <KeyMessage>良いアイディアがあれば、懇親会で教えてください</KeyMessage>
 
-<div class="closing-qr">
-  <img src="./images/deck_qr.svg" />
-  <div>この資料</div>
+<div class="closing-qrs">
+  <div class="closing-qr">
+    <img src="./images/deck_qr.svg" />
+    <div>この資料</div>
+  </div>
+  <div class="closing-qr">
+    <img src="./images/repo_qr.svg" />
+    <div>リポジトリ</div>
+  </div>
 </div>
 
 <style>
@@ -378,10 +384,15 @@ clicks: 6
 }
 
 /* 下中央のKeyMessageと横に並ぶよう、右下の角に置く */
-.closing-qr {
+.closing-qrs {
   position: absolute;
   right: 3.5rem;
   bottom: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.closing-qr {
   display: grid;
   justify-items: center;
   gap: 0.25rem;
@@ -392,13 +403,13 @@ clicks: 6
 }
 
 .closing-qr img {
-  width: 6rem;
-  height: 6rem;
+  width: 5rem;
+  height: 5rem;
 }
 </style>
 
 <!--
-45秒。最後に、できたことと、できてないこと。ルールを書くだけでは詰まりは減らなかった。自動化できたのは5つ。/claimでの担当決め、PR_Evidenceの事前チェック、PRでは一部だけ・全部は週1回に分けたCI、AIレビュー、マージ後のドキュメント自動更新。まだできてないのは、4・5枚目の③④⑥。1人が同時に開けるPRの数、一度に回すCIの量、止まったPRの催促とクローズは、まだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。
+45秒。最後に、できたことと、できてないこと。ルールを書くだけでは詰まりは減らなかった。自動化できたのは5つ。/claimでの担当決め、PR_Evidenceの事前チェック、PRでは一部だけ・全部は週1回に分けたCI、AIレビュー、マージ後のドキュメント自動更新。まだできてないのは、4・5枚目の③④⑥。1人が同時に開けるPRの数、一度に回すCIの量、止まったPRの催促とクローズは、まだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。リポジトリはQRから。
 -->
 
 ---
