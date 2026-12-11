@@ -422,7 +422,7 @@ clicks: 6
 
 <div class="message">
 
-## 検証プロセスを強化して、<br>アウトプットの信頼度を<br>上げていくことが大事！
+## 検証プロセスを強化して、<br>アウトプットの信頼度を上げていくことが大事！
 
 </div>
 
@@ -435,7 +435,7 @@ clicks: 6
 }
 
 .message h2 {
-  font-size: 3rem;
+  font-size: 2.4rem;
   line-height: 1.35;
 }
 </style>
