@@ -437,6 +437,9 @@ clicks: 6
 .message h2 {
   font-size: 2.4rem;
   line-height: 1.35;
+  font-weight: 400;
+  -webkit-text-stroke: 0.03em currentColor;
+  color: var(--yano-emphasis);
 }
 </style>
 
