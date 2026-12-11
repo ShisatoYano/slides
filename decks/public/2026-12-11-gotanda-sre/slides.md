@@ -318,7 +318,7 @@ clicks: 6
 
 </div>
 
-<KeyMessage>良いアイディアがあれば、懇親会で教えてください</KeyMessage>
+<KeyMessage class="closing-message">良いアイディアがあればぜひアドバイスください🙏</KeyMessage>
 
 <div class="closing-qrs">
   <div class="closing-qr">
@@ -383,6 +383,12 @@ clicks: 6
   line-height: 1;
 }
 
+.key-message.closing-message {
+  /* .closing-qrs の right + QR 2つ + gap */
+  padding-inline-end: calc(3.5rem + 2 * 5rem + 1rem);
+  font-size: 1.5rem;
+}
+
 /* 下中央のKeyMessageと横に並ぶよう、右下の角に置く */
 .closing-qrs {
   position: absolute;
@@ -409,7 +415,7 @@ clicks: 6
 </style>
 
 <!--
-45秒。最後に、できたことと、できてないこと。ルールを書くだけでは詰まりは減らなかった。自動化できたのは5つ。/claimでの担当決め、PR_Evidenceの事前チェック、PRでは一部だけ・全部は週1回に分けたCI、AIレビュー、マージ後のドキュメント自動更新。まだできてないのは、4・5枚目の③④⑥。1人が同時に開けるPRの数、一度に回すCIの量、止まったPRの催促とクローズは、まだルールと手作業。良いアイディアがあれば懇親会で教えてください。ありがとうございました。OSSリポジトリはQRから。
+45秒。最後に、できたことと、できてないこと。ルールを書くだけでは詰まりは減らなかった。自動化できたのは5つ。/claimでの担当決め、PR_Evidenceの事前チェック、PRでは一部だけ・全部は週1回に分けたCI、AIレビュー、マージ後のドキュメント自動更新。まだできてないのは、4・5枚目の③④⑥。1人が同時に開けるPRの数、一度に回すCIの量、止まったPRの催促とクローズは、まだルールと手作業。良いアイディアがあればぜひアドバイスください。ありがとうございました。OSSリポジトリはQRから。
 -->
 
 ---
